@@ -10,7 +10,8 @@ import Telephones from "@/components/Telephones";
 import { Lignes, usePhoto, useTexte, useUi } from "@/components/Contenu";
 import { stegaClean } from "@sanity/client/stega";
 
-const CLE_ENVOI = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+// Clé publique Web3Forms (faite pour être visible dans la page). Les messages arrivent sur la boîte liée à la clé.
+const CLE_ENVOI = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "4fe54d16-d938-410a-934f-1dcdb35b13f6";
 
 const InteractiveMap = dynamic(() => import("@/components/InteractiveMap"), {
     loading: () => <div className="w-full h-[500px] bg-stone-100 animate-pulse" />,
