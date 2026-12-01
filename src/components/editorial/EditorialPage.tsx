@@ -93,9 +93,10 @@ function BlocSection({ bloc, override, index, titrePage }: { bloc: Bloc; overrid
             {title && <h2 className={`text-3xl md:text-5xl font-serif text-red-900 mb-6 md:mb-8 leading-tight ${bloc.nom ? "normal-case tracking-normal" : ""}`}>{title}</h2>}
             {body && <RichText text={body} className="text-gray-800 leading-relaxed text-base md:text-lg" />}
             {pratique && pratique.length > 0 && (
-                <dl className={`grid grid-cols-2 md:grid-cols-4 gap-4 text-left ${body ? "mt-10" : "mt-2"}`}>
+                // Cases toujours centrées sur la ligne, même quand il y en a moins de quatre.
+                <dl className={`flex flex-wrap gap-4 ${image ? "text-left" : "justify-center text-center"} ${body ? "mt-10" : "mt-2"}`}>
                     {pratique.map((item) => (
-                        <div key={item.label} className="bg-white border border-stone-200 p-4">
+                        <div key={item.label} className="w-[calc(50%-0.5rem)] md:w-[calc(25%-0.75rem)] bg-white border border-stone-200 p-4">
                             <dt className="text-red-900 text-sm font-bold mb-1">{item.label}</dt>
                             <dd className="text-gray-700 text-sm">
                                 {/^(Accès|Access)$/.test(stegaClean(item.label).trim()) ? (
