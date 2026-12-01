@@ -195,7 +195,7 @@ Ici, l'histoire se découvre au fil des traces.`,
             {
                 id: "memoire-du-vin",
                 title: "La mémoire du vin",
-                body: `Ce registre témoigne d'un soin ancien, porté à la vie de Garanches.
+                body: `Ce registre, tenu il y a plus d'un siècle, témoigne du soin apporté à Garanches.
 
 Derrière ces lignes manuscrites se dessine une exigence déjà présente : observer, consigner, comprendre.
 
