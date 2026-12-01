@@ -56,18 +56,34 @@ function memeTitre(a: string, b: string) {
     return n(a) === n(b);
 }
 
-function BlocSection({ bloc, override, index, texteAVenir, titrePage }: { bloc: Bloc; override?: BlocOverride; index: number; texteAVenir: string; titrePage: string }) {
+// Valeurs provisoires (« À préciser », « Texte à venir »…) : jamais affichées sur le site.
+// Dès qu'un vrai texte est saisi dans le studio, il apparaît tout seul.
+const PROVISOIRE = /^(à préciser|a preciser|to be confirmed|tbc|texte à venir|text coming soon|à venir|coming soon)\.?$/i;
+function estProvisoire(t?: string) {
+    return !t || PROVISOIRE.test(stegaClean(t).trim());
+}
+
+// Un bloc sans texte, sans infos pratiques ni bouton ni photo n'a rien à montrer : il est masqué.
+function blocVide(bloc: Bloc, override?: BlocOverride) {
+    const body = override?.texte || bloc.body;
+    const pratique = override?.pratique?.length ? override.pratique : bloc.pratique;
+    return estProvisoire(body) && !pratique?.some((item) => !estProvisoire(item.value)) && !bloc.booking && !bloc.cta && !bloc.image && !override?.image;
+}
+
+function BlocSection({ bloc, override, index, titrePage }: { bloc: Bloc; override?: BlocOverride; index: number; titrePage: string }) {
     const titreBloc = typo(override?.titre || bloc.title || "");
     // Le premier bloc ne répète pas le titre déjà affiché sur la photo du haut.
     const title = index === 0 && memeTitre(stegaClean(titreBloc), stegaClean(titrePage)) ? "" : titreBloc;
-    const body = override?.texte || bloc.body;
+    const texte = override?.texte || bloc.body;
+    const body = estProvisoire(texte) ? undefined : texte;
     const sanity = photoSanity(override?.image, 1800);
     const image = sanity?.src ?? bloc.image;
     const position = sanity ? sanity.position : cadrage(image);
     const action = bloc.booking
         ? { label: override?.bouton || bloc.booking.label, href: bookingHref(bloc.booking.sujet) }
         : bloc.cta && { label: override?.bouton || bloc.cta.label, href: bloc.cta.href };
-    const pratique = override?.pratique?.length ? override.pratique : bloc.pratique;
+    const pratiqueBrute = override?.pratique?.length ? override.pratique : bloc.pratique;
+    const pratique = pratiqueBrute?.filter((item) => !estProvisoire(item.value));
     const imageFirst = index % 2 === 1;
     // Mêmes fonds alternés que l'accueil.
     const background = ["bg-stone-50", "bg-white", "bg-stone-100"][index % 3];
@@ -75,13 +91,9 @@ function BlocSection({ bloc, override, index, texteAVenir, titrePage }: { bloc: 
     const text = (
         <div>
             {title && <h2 className={`text-3xl md:text-5xl font-serif text-red-900 mb-6 md:mb-8 leading-tight ${bloc.nom ? "normal-case tracking-normal" : ""}`}>{title}</h2>}
-            {body ? (
-                <RichText text={body} className="text-gray-800 leading-relaxed text-base md:text-lg" />
-            ) : (
-                <p className="text-gray-600">{texteAVenir}</p>
-            )}
-            {pratique && (
-                <dl className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 text-left">
+            {body && <RichText text={body} className="text-gray-800 leading-relaxed text-base md:text-lg" />}
+            {pratique && pratique.length > 0 && (
+                <dl className={`grid grid-cols-2 md:grid-cols-4 gap-4 text-left ${body ? "mt-10" : "mt-2"}`}>
                     {pratique.map((item) => (
                         <div key={item.label} className="bg-white border border-stone-200 p-4">
                             <dt className="text-red-900 text-sm font-bold mb-1">{item.label}</dt>
@@ -170,7 +182,7 @@ export default async function EditorialPage({
     const infos = contenu.pages[page.path];
     const parentCode = page.path.includes("/") ? pagesDe(contenu.langue)[page.path.split("/")[0]] : undefined;
     const parent = parentCode && { path: parentCode.path, label: contenu.pages[parentCode.path]?.titre ?? parentCode.label };
-    const texteAVenir = texteDe(contenu, "pages.a-venir");
+    const blocs = page.blocs.filter((bloc) => !blocVide(bloc, overrides[`${page.path}#${bloc.id}`]));
 
     return (
         <main className="min-h-screen text-gray-800 font-sans">
@@ -178,8 +190,8 @@ export default async function EditorialPage({
 
             <SousNav path={page.path} />
 
-            {page.blocs.map((bloc, i) => (
-                <BlocSection key={bloc.id} bloc={bloc} override={overrides[`${page.path}#${bloc.id}`]} index={i} texteAVenir={texteAVenir} titrePage={infos?.titre ?? page.label} />
+            {blocs.map((bloc, i) => (
+                <BlocSection key={bloc.id} bloc={bloc} override={overrides[`${page.path}#${bloc.id}`]} index={i} titrePage={infos?.titre ?? page.label} />
             ))}
 
             {children}
