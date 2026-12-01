@@ -10,6 +10,8 @@ import Telephones from "@/components/Telephones";
 import { Lignes, usePhoto, useTexte, useUi } from "@/components/Contenu";
 import { stegaClean } from "@sanity/client/stega";
 
+const CLE_ENVOI = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
 const InteractiveMap = dynamic(() => import("@/components/InteractiveMap"), {
     loading: () => <div className="w-full h-[500px] bg-stone-100 animate-pulse" />,
     ssr: false
@@ -54,8 +56,10 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
         } catch { }
     };
 
-    // Pas de serveur d'envoi : le message s'ouvre, pré-rempli, dans la messagerie du visiteur.
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    // Envoi direct par Web3Forms (clé publique dans NEXT_PUBLIC_WEB3FORMS_KEY, messages reçus sur la boîte
+    // liée à la clé). Sans clé, le message s'ouvre, pré-rempli, dans la messagerie du visiteur.
+    const [etat, setEtat] = useState<"pret" | "envoi" | "envoye" | "erreur">("pret");
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
         const details = [
@@ -68,7 +72,36 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
         const body = `${data.get("message") || ""}\n\n${details.join("\n")}`;
         // Objet du message : le sujet tel que le visiteur l'a lu (en anglais sur la version anglaise).
         const objet = ui.sujets[subject] ?? subject;
-        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(body)}`;
+        if (!CLE_ENVOI) {
+            window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(body)}`;
+            return;
+        }
+        if (data.get("botcheck")) return;
+        setEtat("envoi");
+        try {
+            const reponse = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                    access_key: CLE_ENVOI,
+                    subject: `Site Garanches : ${objet}`,
+                    from_name: `${data.get("nom") || ""} (site Garanches)`,
+                    replyto: data.get("email"),
+                    Nom: data.get("nom"),
+                    Email: data.get("email"),
+                    Téléphone: data.get("telephone") || "",
+                    Société: data.get("societe") || "",
+                    Sujet: objet,
+                    "Date souhaitée": data.get("date") || "",
+                    Personnes: data.get("personnes") || "",
+                    Message: data.get("message") || "",
+                }),
+            });
+            const resultat = await reponse.json().catch(() => ({}));
+            setEtat(reponse.ok && resultat.success !== false ? "envoye" : "erreur");
+        } catch {
+            setEtat("erreur");
+        }
     };
 
     const isBooking = SUJETS.slice(0, 5).includes(subject);
@@ -160,7 +193,17 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
                     <div id="formulaire" className="scroll-mt-28 bg-stone-50 p-6 md:p-10 border border-stone-200">
                         <h2 className="text-2xl md:text-3xl font-serif text-wine-900 mb-8">{isBooking ? ui.reserver : vinDemande ? boutonVin : formulaire}</h2>
 
+                        {etat === "envoye" ? (
+                            <div className="py-10 text-center" role="status">
+                                <p className="text-2xl font-serif text-wine-900 mb-4">{ui.envoiReussiTitre}</p>
+                                <p className="text-gray-700 mb-8">{ui.envoiReussiTexte}</p>
+                                <button type="button" onClick={() => setEtat("pret")} className="min-h-11 px-6 border border-stone-300 text-gray-800 hover:border-wine-700 transition-colors">
+                                    {ui.envoiNouveau}
+                                </button>
+                            </div>
+                        ) : (
                         <form key={`${sujet}-${vin}`} className="space-y-6" onSubmit={handleSubmit}>
+                            <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                             <div className="grid md:grid-cols-2 gap-6">
                                 <div>
                                     <label htmlFor="f-nom" className={etiquette}>{ui.nom}</label>
@@ -214,21 +257,27 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
                                 <textarea id="f-message" name="message" rows={vinDemande ? 8 : 5} defaultValue={messageInitial} className="w-full bg-white border border-gray-100 p-4 rounded-md focus:outline-none focus:ring-2 focus:ring-wine-100 focus:border-wine-300 transition-all resize-none" placeholder={ui.commentAider}></textarea>
                             </div>
 
-                            <button type="submit" className="w-full bg-wine-900 text-white py-4 text-base font-medium hover:bg-wine-800 transition-colors">
-                                {isBooking ? ui.envoyerDemande : ui.envoyerMessage}
+                            <button type="submit" disabled={etat === "envoi"} className="w-full bg-wine-900 text-white py-4 text-base font-medium hover:bg-wine-800 transition-colors disabled:opacity-70">
+                                {etat === "envoi" ? ui.envoiEnCours : isBooking ? ui.envoyerDemande : ui.envoyerMessage}
                             </button>
 
+                            {etat === "erreur" && (
+                                <p className="text-sm text-red-900 text-center mt-4" role="alert">
+                                    {ui.envoiErreur} <a href={`mailto:${EMAIL}`} className="whitespace-nowrap underline underline-offset-4 decoration-1">{EMAIL}</a>.
+                                </p>
+                            )}
                             <p className="text-sm text-gray-700 text-center mt-4">
-                                {ui.messagerieOuvre} <span className="whitespace-nowrap">{EMAIL}</span>. {delai}
+                                {CLE_ENVOI ? ui.envoiDirect : <>{ui.messagerieOuvre} <span className="whitespace-nowrap">{EMAIL}</span>.</>} {delai}
                             </p>
                             <div className="text-sm text-gray-700 text-center">
-                                {ui.pasDeMessagerie}{" "}
+                                {CLE_ENVOI ? ui.prefereEmail : ui.pasDeMessagerie}{" "}
                                 <a href={`mailto:${EMAIL}`} className="block whitespace-nowrap underline underline-offset-4 decoration-1 text-red-900">{EMAIL}</a>
                                 <button type="button" onClick={copierAdresse} className="block mx-auto mt-2 min-h-11 px-4 border border-stone-300 text-gray-800 hover:border-wine-700 transition-colors" aria-live="polite">
                                     {copie ? ui.adresseCopiee : ui.copierAdresse}
                                 </button>
                             </div>
                         </form>
+                        )}
                     </div>
                 </FadeIn>
             </div>
