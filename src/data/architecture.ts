@@ -363,7 +363,7 @@ Une année qui rappelle combien le travail du vigneron reste lié aux forces de 
                 alt: "Les trois vins du domaine de Garanches : Beaujolais-Villages blanc, Brouilly et Bourgogne blanc",
             },
         ],
-        children: ["les-vins/a-table", "acheter"],
+        children: ["les-vins/terroirs", "acheter"],
     },
     {
         path: "les-vins/terroirs",

@@ -175,7 +175,7 @@ export default async function CuveePage({ params }: Props) {
                 </section>
             )}
 
-            <PageCards paths={["les-vins/a-table", "acheter"]} />
+            <PageCards paths={["les-vins/terroirs", "acheter"]} />
         </main>
     );
 }
