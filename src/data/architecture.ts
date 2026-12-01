@@ -629,10 +629,13 @@ On se retrouve, on échange, on célèbre... et l'on repart avec des souvenirs q
             {
                 id: "comment-ca-se-passe",
                 title: "Comment ça se passe ?",
+                body: `Chaque événement est sur devis : nous le créons avec vous, que vous soyez une entreprise ou un particulier.
+
+Dites-nous ce que vous imaginez, nous construisons ensemble le moment, le repas et les vins.`,
                 pratique: [
                     { label: "Dates", value: "À préciser" },
-                    { label: "Personnes", value: "À préciser" },
-                    { label: "Tarifs", value: "À préciser" },
+                    { label: "Personnes", value: "Jusqu'à une vingtaine" },
+                    { label: "Tarifs", value: "Sur devis" },
                     { label: "Accès", value: "345 chemin de Garanches, Odenas" },
                 ],
                 booking: { label: "Réserver", sujet: "Événements" },

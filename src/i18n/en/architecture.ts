@@ -483,10 +483,13 @@ We get together, we talk, we celebrate... and leave with memories that last.
             },
             "comment-ca-se-passe": {
                 title: "How does it work?",
+                body: `Every event is quoted on request: we create it with you, whether you are a company or a private individual.
+
+Tell us what you have in mind, and together we will shape the moment, the meal and the wines.`,
                 pratique: [
                     { label: "Dates", value: A_PRECISER },
-                    { label: "Guests", value: A_PRECISER },
-                    { label: "Rates", value: A_PRECISER },
+                    { label: "Guests", value: "Up to about twenty" },
+                    { label: "Rates", value: "Quote on request" },
                     ACCES,
                 ],
                 bouton: "Book",
