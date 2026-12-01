@@ -425,12 +425,12 @@ Then a tasting of our wines, to find in the glass what we have just discovered a
     },
     "rencontrons-garanches/experiences-privees": {
         label: "Private experiences",
-        description: "Family, friends, clubs, teams: private moments at Garanches, for up to about twenty people.",
+        description: "Family, friends, clubs, teams: private moments at Garanches. Tell us about your group.",
         cta: "Plan an experience",
         blocs: {
             introduction: {
                 title: "Let's get together differently!",
-                body: `At Garanches, we welcome small groups of up to about twenty people to share a moment that suits them.
+                body: `At Garanches, we welcome groups to share a moment that suits them.
 
 A club meeting, a team get-together, an evening with friends…
 
@@ -441,7 +441,7 @@ Around a table, among the vines or at the heart of the estate, we plan together 
             },
             "comment-ca-se-passe": {
                 title: "Why not take the time to get together?",
-                body: `At Garanches, we create private moments for small groups of up to about twenty people.
+                body: `At Garanches, we create private moments for groups. Tell us how many you will be: we reply by email to see together what is possible.
 
 A meal, a few bottles, a walk through the vines, a visit to the cellar…
 
@@ -450,7 +450,7 @@ Together we choose what will give the moment its character.
 **A place to share, a moment to remember.**`,
                 pratique: [
                     { label: "Duration", value: "Planned together" },
-                    { label: "Guests", value: "Up to about twenty" },
+                    { label: "Guests", value: "Depends on your group, write to us" },
                     { label: "Rates", value: "On request" },
                     ACCES,
                 ],

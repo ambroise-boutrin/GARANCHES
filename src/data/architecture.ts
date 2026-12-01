@@ -560,14 +560,14 @@ Puis une dégustation de nos vins, pour retrouver dans le verre ce que nous veno
     {
         path: "rencontrons-garanches/experiences-privees",
         label: "Expériences privées",
-        description: "Famille, amis, associations, équipes : des moments privés à Garanches, jusqu'à une vingtaine de personnes.",
+        description: "Famille, amis, associations, équipes : des moments privés à Garanches. Parlez-nous de votre groupe.",
         image: "/images/smugmug/salle-reception.jpg",
         cta: "Imaginer une expérience",
         blocs: [
             {
                 id: "introduction",
                 title: "Retrouvons-nous autrement !",
-                body: `À Garanches, nous accueillons de petits groupes, jusqu'à une vingtaine de personnes, pour partager un moment qui nous ressemble.
+                body: `À Garanches, nous accueillons des groupes pour partager un moment qui nous ressemble.
 
 Une réunion d'association, un rendez-vous d'équipe, une rencontre entre amis…
 
@@ -580,7 +580,7 @@ Autour d'une table, dans les vignes ou au cœur du domaine, nous imaginons ensem
             {
                 id: "comment-ca-se-passe",
                 title: "Et si nous prenions le temps de nous retrouver ?",
-                body: `À Garanches, nous imaginons des moments privés pour les petits groupes, jusqu'à une vingtaine de personnes.
+                body: `À Garanches, nous imaginons des moments privés pour les groupes. Dites-nous combien vous serez : nous vous répondons par email pour voir ensemble ce qui est possible.
 
 Un repas, quelques bouteilles, une promenade dans les vignes, une découverte de la cave…
 
@@ -589,7 +589,7 @@ Nous choisissons ensemble ce qui donnera à ce moment sa couleur.
 **Un lieu à partager, un moment à garder.**`,
                 pratique: [
                     { label: "Durée", value: "À imaginer ensemble" },
-                    { label: "Personnes", value: "Jusqu'à une vingtaine" },
+                    { label: "Personnes", value: "Selon votre groupe, écrivez-nous" },
                     { label: "Tarifs", value: "Sur demande" },
                     { label: "Accès", value: "345 chemin de Garanches, Odenas" },
                 ],

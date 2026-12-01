@@ -58,7 +58,7 @@ export const SEO_EN: Record<string, { title: string; description: string }> = {
     },
     "rencontrons-garanches/experiences-privees": {
         title: "Private groups and events at the estate",
-        description: "Family, friends, clubs, teams: private moments at the Garanches estate in the Beaujolais, for up to about twenty people.",
+        description: "Family, friends, clubs, teams: private moments at the Garanches estate in the Beaujolais. Tell us about your group.",
     },
     "rencontrons-garanches/evenements": {
         title: "Events at the estate",

@@ -60,7 +60,7 @@ export const SEO: Record<string, { title: string; description: string }> = {
     },
     "rencontrons-garanches/experiences-privees": {
         title: "Groupes et événements privés au domaine",
-        description: "Famille, amis, associations, équipes : des moments privés au domaine de Garanches, dans le Beaujolais, jusqu'à une vingtaine de personnes.",
+        description: "Famille, amis, associations, équipes : des moments privés au domaine de Garanches, dans le Beaujolais. Parlez-nous de votre groupe.",
     },
     "rencontrons-garanches/evenements": {
         title: "Événements au domaine",
