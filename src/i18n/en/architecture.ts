@@ -390,6 +390,7 @@ We are happy to welcome individual visitors as well as groups. To make sure we c
                     { label: "Cellar tour", value: "1 hour, €20 per person" },
                     { label: "Vineyard and cellar", value: "2 hours, €35 per person" },
                     { label: "Guests", value: "2 people minimum" },
+                    { label: "Languages", value: "Tours in French or English" },
                     ACCES,
                 ],
                 bouton: "Book",
@@ -416,6 +417,7 @@ Then a tasting of our wines, to find in the glass what we have just discovered a
                     { label: "Vineyard tour", value: "1 hour, €20 per person" },
                     { label: "Vineyard and cellar", value: "2 hours, €35 per person" },
                     { label: "Guests", value: "2 people minimum" },
+                    { label: "Languages", value: "Tours in French or English" },
                     ACCES,
                 ],
                 bouton: "Book",
@@ -425,12 +427,12 @@ Then a tasting of our wines, to find in the glass what we have just discovered a
     },
     "rencontrons-garanches/experiences-privees": {
         label: "Private experiences",
-        description: "Family, friends, clubs, teams: private moments at Garanches. Tell us about your group.",
+        description: "Family, friends, clubs, teams: private moments at Garanches, for up to about twenty people.",
         cta: "Plan an experience",
         blocs: {
             introduction: {
                 title: "Let's get together differently!",
-                body: `At Garanches, we welcome groups to share a moment that suits them.
+                body: `At Garanches, we welcome small groups of up to about twenty people to share a moment that suits them.
 
 A club meeting, a team get-together, an evening with friends…
 
@@ -441,7 +443,7 @@ Around a table, among the vines or at the heart of the estate, we plan together 
             },
             "comment-ca-se-passe": {
                 title: "Why not take the time to get together?",
-                body: `At Garanches, we create private moments for groups. Tell us how many you will be: we reply by email to see together what is possible.
+                body: `At Garanches, we create private moments for small groups of up to about twenty people.
 
 A meal, a few bottles, a walk through the vines, a visit to the cellar…
 
@@ -450,8 +452,9 @@ Together we choose what will give the moment its character.
 **A place to share, a moment to remember.**`,
                 pratique: [
                     { label: "Duration", value: "Planned together" },
-                    { label: "Guests", value: "Depends on your group, write to us" },
+                    { label: "Guests", value: "Up to about twenty" },
                     { label: "Rates", value: "On request" },
+                    { label: "Languages", value: "Tours in French or English" },
                     ACCES,
                 ],
                 bouton: "Contact us",
