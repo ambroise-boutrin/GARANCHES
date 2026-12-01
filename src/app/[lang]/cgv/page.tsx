@@ -32,7 +32,7 @@ export default async function CGVPage({ params }: Props) {
             <div className="max-w-3xl mx-auto px-6 prose prose-stone">
                 <h1 className="text-3xl font-serif text-wine-900 mb-8 border-b-2 border-wine-100 pb-4">Conditions Générales de Vente</h1>
 
-                <p className="text-sm mb-8">Dernière mise à jour : novembre 2026</p>
+                <p className="text-sm mb-8">Dernière mise à jour : décembre 2026</p>
 
                 <h3>1. Objet</h3>
                 <p>
@@ -49,14 +49,16 @@ export default async function CGVPage({ params }: Props) {
 
                 <h3>3. Tarifs</h3>
                 <p>
-                    Les prix de nos produits sont indiqués en Euros toutes taxes comprises (TTC), hors participation aux frais de traitement et d'expédition.
-                    Le Domaine de Garanches se réserve le droit de modifier ses prix à tout moment, mais les produits seront facturés sur la base des tarifs en vigueur au moment de la validation de la commande.
+                    Nos prix ne sont pas affichés sur le site : ils vous sont communiqués sur demande, par email ou par téléphone, en Euros toutes taxes comprises (TTC).
+                    Les frais de traitement et d'expédition éventuels vous sont indiqués avant la confirmation de la commande.
+                    Les produits sont facturés aux tarifs en vigueur au moment où le Domaine de Garanches confirme la commande.
                 </p>
 
                 <h3>4. Commande et Paiement</h3>
                 <p>
-                    Toute commande vaut acceptation des prix et descriptions des produits disponibles à la vente.
-                    Le paiement est exigible immédiatement à la commande. Les règlements peuvent s'effectuer par carte bancaire, chèque ou virement selon les modalités convenues.
+                    Vous nous adressez votre demande de commande par le formulaire du site, par email, par téléphone ou au domaine.
+                    Nous vous répondons avec les prix, la disponibilité des vins et les frais éventuels, puis nous confirmons la commande avec vous. La commande n'est ferme qu'à cette confirmation.
+                    Le paiement intervient après la confirmation, avant l'expédition ou au retrait au domaine, par carte bancaire, chèque ou virement.
                 </p>
 
                 <h3>5. Livraison</h3>

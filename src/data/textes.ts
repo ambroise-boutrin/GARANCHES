@@ -55,7 +55,7 @@ Ici, le granit se décline du bleu au rose, et les générations de vignes se c�
     "accueil.lieu-vins.3.titre": { zone: "accueil", libelle: "Des vins qui viennent d'un lieu : carte 3, titre", defaut: "Notre façon de faire" },
     "accueil.lieu-vins.3.texte": { zone: "accueil", libelle: "Des vins qui viennent d'un lieu : carte 3, texte", defaut: "Vignerons indépendants, certifiés HVE. Rangs enherbés, sols travaillés, vendanges à la main : nous suivons la vigne au fil des saisons." },
     "accueil.vins.titre": { zone: "accueil", libelle: "Nos vins : titre", defaut: "Nos vins" },
-    "accueil.vins.texte": { zone: "accueil", libelle: "Nos vins : texte", defaut: "Des vins précis, vivants, en petites quantités. Ils partent directement de notre cave à Odenas, partout en France." },
+    "accueil.vins.texte": { zone: "accueil", libelle: "Nos vins : texte", defaut: "Des vins précis, vivants, en petites quantités. Ils partent directement de notre cave à Odenas, partout en France ; pour l'étranger, écrivez-nous." },
     "accueil.vins.bouton": { zone: "accueil", libelle: "Nos vins : bouton", defaut: "Voir toutes les cuvées" },
 
     // Vins

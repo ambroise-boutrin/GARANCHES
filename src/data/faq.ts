@@ -14,7 +14,7 @@ export const FAQS = [
     },
     {
         question: "Puis-je commander vos vins en ligne ?",
-        answer: "Il n'y a pas de paiement en ligne pour le moment. Choisissez vos vins sur le site puis envoyez-nous votre commande avec le formulaire de contact, ou appelez-nous. Nous expédions depuis notre cave à Odenas partout en France, ou vous pouvez venir les chercher au domaine."
+        answer: "Il n'y a pas de paiement en ligne pour le moment. Choisissez vos vins sur le site puis envoyez-nous votre commande avec le formulaire de contact, ou appelez-nous. Nous expédions depuis notre cave à Odenas partout en France, ou vous pouvez venir les chercher au domaine. Pour l'étranger, écrivez-nous."
     },
     {
         question: "Acceptez-vous les groupes ?",

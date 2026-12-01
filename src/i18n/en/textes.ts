@@ -34,7 +34,7 @@ Here the granite ranges from blue to pink, and generations of vines grow side by
     "accueil.lieu-vins.3.titre": "Our approach",
     "accueil.lieu-vins.3.texte": "Independent winegrowers, HVE certified (High Environmental Value). Grassed rows, worked soils, hand harvesting: we follow the vine through the seasons.",
     "accueil.vins.titre": "Our wines",
-    "accueil.vins.texte": "Precise, lively wines, made in small quantities. They are shipped straight from our cellar in Odenas, anywhere in France.",
+    "accueil.vins.texte": "Precise, lively wines, made in small quantities. They are shipped straight from our cellar in Odenas, anywhere in France; for other countries, write to us.",
     "accueil.vins.bouton": "See all the cuvées",
 
     // Wines

@@ -195,7 +195,7 @@ Ici, l'histoire se découvre au fil des traces.`,
             {
                 id: "memoire-du-vin",
                 title: "La mémoire du vin",
-                body: `Ce registre, tenu il y a plus d'un siècle, témoigne du soin apporté au suivi des vins de Garanches.
+                body: `Ce registre témoigne d'un soin ancien, porté à la vie de Garanches.
 
 Derrière ces lignes manuscrites se dessine une exigence déjà présente : observer, consigner, comprendre.
 
@@ -641,10 +641,10 @@ On se retrouve, on échange, on célèbre... et l'on repart avec des souvenirs q
     // ─────────────── TRANSVERSAL ───────────────
     {
         path: "acheter",
-        label: "Acheter / Trouver Garanches",
-        description: "Commander les vins de Garanches au domaine ou les trouver chez les cavistes et restaurants.",
+        label: "Commander",
+        description: "Commander les vins de Garanches directement au domaine, en retrait ou en livraison.",
         image: "/images/garanches/feuilles-automne.jpg",
-        cta: "Trouver Garanches",
+        cta: "Commander nos vins",
         blocs: [
             {
                 id: "commander",
@@ -656,7 +656,7 @@ On se retrouve, on échange, on célèbre... et l'on repart avec des souvenirs q
 **Isabelle : 06 61 73 56 67**
 **Aurélie : 06 58 83 46 80**
 
-**3. Retrait ou livraison** : nous vous confirmons la commande, puis nous l'expédions depuis notre cave à Odenas, partout en France, ou nous la préparons pour un retrait au domaine.
+**3. Retrait ou livraison** : nous vous confirmons la commande, puis nous l'expédions depuis notre cave à Odenas, partout en France, ou nous la préparons pour un retrait au domaine. Pour l'étranger, écrivez-nous.
 
 Il n'y a pas de paiement en ligne. Pour une grande quantité, demandez-nous un tarif.`,
                 image: "/images/bouteilles/brouilly.jpg", document: true,

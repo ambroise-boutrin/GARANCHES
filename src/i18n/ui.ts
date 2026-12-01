@@ -22,7 +22,7 @@ const fr = {
 
     // Pied de page
     carnets: "Les Carnets",
-    acheter: "Acheter / Trouver Garanches",
+    acheter: "Commander",
     mentionsLegales: "Mentions légales",
     confidentialite: "Confidentialité",
     cgv: "CGV",
@@ -185,7 +185,7 @@ const en: TextesUi = {
     pagesDe: (nom: string) => `Show the pages of ${nom}`,
 
     carnets: "The Notebooks",
-    acheter: "Buy / Find Garanches",
+    acheter: "Order",
     mentionsLegales: "Legal notice",
     confidentialite: "Privacy",
     cgv: "Terms of sale",

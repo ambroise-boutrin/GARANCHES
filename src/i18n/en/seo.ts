@@ -29,7 +29,7 @@ export const SEO_EN: Record<string, { title: string; description: string }> = {
         description: "Independent, HVE-certified winegrowers: grassed rows, worked soils, hand harvesting, blending and ageing at the Garanches estate.",
     },
     "les-vins/cuvees": {
-        title: "Our cuvées: Brouilly, Bourgogne blanc",
+        title: "Brouilly, Beaujolais-Villages and Bourgogne whites",
         description: "The cuvées of the Garanches estate: Brouilly lieu-dit Garanches, Beaujolais-Villages blanc, Bourgogne blanc. Order from the estate, shipped across France.",
     },
     "les-vins/terroirs": {

@@ -46,7 +46,11 @@ export default function ChoixMillesime({
 }) {
     const ui = useUi();
     const cle = (w: any) => String(w.millesime || w.id);
-    const [choisi, setChoisi] = useState(cle(millesimes[0]));
+    // Année ouverte par défaut : le millésime le plus récent encore en vente (case « En vente » du studio),
+    // sinon le plus récent. Une adresse avec #année ouvre toujours l'année demandée.
+    const enVente = millesimes.filter((w) => w.enVente !== false);
+    const parDefaut = (enVente.length ? enVente : millesimes)[(enVente.length ? enVente : millesimes).length - 1];
+    const [choisi, setChoisi] = useState(cle(parDefaut));
 
     useEffect(() => {
         const lire = () => {

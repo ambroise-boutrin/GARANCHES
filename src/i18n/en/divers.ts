@@ -40,7 +40,7 @@ export const FAQS_EN = [
     },
     {
         question: "Can I order your wines online?",
-        answer: "There is no online payment for now. Choose your wines on the site, then send us your order with the contact form, or call us. We ship from our cellar in Odenas anywhere in France, or you can collect them at the estate.",
+        answer: "There is no online payment for now. Choose your wines on the site, then send us your order with the contact form, or call us. We ship from our cellar in Odenas anywhere in France, or you can collect them at the estate. For other countries, write to us.",
     },
     {
         question: "Do you welcome groups?",

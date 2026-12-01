@@ -54,7 +54,7 @@ export function CgvEn() {
                 <h1 className="text-3xl font-serif text-wine-900 mb-8 border-b-2 border-wine-100 pb-4">General terms of sale</h1>
                 <Avertissement />
 
-                <p className="text-sm mb-8">Last updated: November 2026</p>
+                <p className="text-sm mb-8">Last updated: December 2026</p>
 
                 <h3>1. Purpose</h3>
                 <p>
@@ -71,14 +71,16 @@ export function CgvEn() {
 
                 <h3>3. Prices</h3>
                 <p>
-                    Our prices are given in euros including all taxes, excluding handling and shipping costs.
-                    Domaine de Garanches may change its prices at any time, but products are invoiced at the prices in force when the order is confirmed.
+                    Our prices are not shown on the website: they are given on request, by email or by phone, in euros including all taxes.
+                    Any handling and shipping costs are given to you before the order is confirmed.
+                    Products are invoiced at the prices in force when Domaine de Garanches confirms the order.
                 </p>
 
                 <h3>4. Orders and payment</h3>
                 <p>
-                    Any order implies acceptance of the prices and descriptions of the products available for sale.
-                    Payment is due upon ordering. Payment can be made by bank card, cheque or bank transfer, as agreed.
+                    You send us your order request through the website form, by email, by phone or at the estate.
+                    We reply with the prices, the availability of the wines and any costs, then confirm the order with you. The order is only binding once confirmed.
+                    Payment is made after confirmation, before shipping or on collection at the estate, by bank card, cheque or bank transfer.
                 </p>
 
                 <h3>5. Delivery</h3>

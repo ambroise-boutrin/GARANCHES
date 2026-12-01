@@ -31,7 +31,7 @@ export const SEO: Record<string, { title: string; description: string }> = {
         description: "Vignerons indépendants certifiés HVE : rangs enherbés, sols travaillés, vendanges à la main, assemblages et élevage au domaine de Garanches.",
     },
     "les-vins/cuvees": {
-        title: "Nos cuvées : Brouilly, Bourgogne blanc",
+        title: "Brouilly, Beaujolais-Villages et Bourgogne blancs",
         description: "Les cuvées du domaine de Garanches : Brouilly, Beaujolais-Villages blanc et Bourgogne blanc. Commande auprès du domaine, expédition partout en France.",
     },
     "les-vins/terroirs": {

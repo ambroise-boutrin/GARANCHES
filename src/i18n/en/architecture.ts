@@ -131,7 +131,7 @@ Here, history is discovered trace by trace.`,
             },
             "memoire-du-vin": {
                 title: "The memory of wine",
-                body: `This register, kept more than a century ago, bears witness to the care taken in following the wines of Garanches.
+                body: `This register bears witness to a long-standing care for life at Garanches.
 
 Behind these handwritten lines lies a standard already at work: observe, record, understand.
 
@@ -493,9 +493,9 @@ We get together, we talk, we celebrate... and leave with memories that last.
 
     // ─────────────── ACROSS THE SITE ───────────────
     acheter: {
-        label: "Buy / Find Garanches",
-        description: "Order the wines of Garanches from the estate, or find them at wine shops and restaurants.",
-        cta: "Find Garanches",
+        label: "Order",
+        description: "Order the wines of Garanches directly from the estate, for collection or delivery.",
+        cta: "Order our wines",
         blocs: {
             commander: {
                 title: "Order",
@@ -505,7 +505,7 @@ We get together, we talk, we celebrate... and leave with memories that last.
 **Isabelle: +33 6 61 73 56 67**
 **Aurélie: +33 6 58 83 46 80**
 
-**3. Collection or delivery**: we confirm your order, then ship it from our cellar in Odenas anywhere in France, or prepare it for you to collect at the estate.
+**3. Collection or delivery**: we confirm your order, then ship it from our cellar in Odenas anywhere in France, or prepare it for you to collect at the estate. For other countries, write to us.
 
 There is no online payment. For large quantities, ask us for a quote.`,
                 alt: "A bottle of Brouilly from the Garanches estate",

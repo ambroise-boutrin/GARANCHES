@@ -158,7 +158,7 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
 
                 <FadeIn direction="left" delay={0.4} className="min-w-0">
                     <div id="formulaire" className="scroll-mt-28 bg-stone-50 p-6 md:p-10 border border-stone-200">
-                        <h2 className="text-3xl font-serif text-wine-900 mb-8">{isBooking ? ui.reserver : vinDemande ? boutonVin : formulaire}</h2>
+                        <h2 className="text-2xl md:text-3xl font-serif text-wine-900 mb-8">{isBooking ? ui.reserver : vinDemande ? boutonVin : formulaire}</h2>
 
                         <form key={`${sujet}-${vin}`} className="space-y-6" onSubmit={handleSubmit}>
                             <div className="grid md:grid-cols-2 gap-6">
@@ -219,7 +219,7 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
                             </button>
 
                             <p className="text-sm text-gray-700 text-center mt-4">
-                                {ui.messagerieOuvre} <span className="break-all">{EMAIL}</span>. {delai}
+                                {ui.messagerieOuvre} <span className="whitespace-nowrap">{EMAIL}</span>. {delai}
                             </p>
                             <div className="text-sm text-gray-700 text-center">
                                 {ui.pasDeMessagerie}{" "}
