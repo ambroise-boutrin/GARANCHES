@@ -80,7 +80,7 @@ export const PRODUCTS: {
         description: "Un vrai Beaujolais de printemps.\n\nLe Beaujolais-Villages blanc présente un équilibre attrayant, floral, fruité et acidulé. Citron, acacia et fleurs d'aubépine sont l'identité même de ce vin, avec une finale fraîche et salivante.",
         image: "/images/bouteilles/beaujolais-villages-blanc.jpg",
         tags: [],
-        alcohol: "13 %",
+        alcohol: "12 %",
         volume: "75cl",
         allergens: "Contient des sulfites"
     },
