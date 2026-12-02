@@ -36,10 +36,6 @@ export const SEO_EN: Record<string, { title: string; description: string }> = {
         title: "The granite terroirs of Mont Brouilly",
         description: "Plots, soils and Mont Brouilly granite: the terroirs of the Garanches estate, in Odenas, Beaujolais.",
     },
-    "les-vins/a-table": {
-        title: "At the table with the wines of Garanches",
-        description: "Dishes and tasting moments around the wines of Garanches, in Odenas, Beaujolais.",
-    },
     "rencontrons-garanches": {
         title: "Wine tastings and visits in the Beaujolais",
         description: "Tastings at the estate, vineyard walks, shared tables and private moments in Odenas, at the foot of Mont Brouilly. Let's meet at Garanches.",

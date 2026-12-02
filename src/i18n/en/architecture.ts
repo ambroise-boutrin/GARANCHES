@@ -290,15 +290,6 @@ Different terroirs, one shared search for balance.`,
             },
         },
     },
-    "les-vins/a-table": {
-        label: "At the table",
-        description: "Dishes and tasting moments with the wines of Garanches.",
-        cta: "At the table",
-        blocs: {
-            introduction: { title: "At the table" },
-        },
-    },
-
     // ─────────────── MEET GARANCHES ───────────────
     "rencontrons-garanches": {
         label: "Meet Garanches",
@@ -568,7 +559,6 @@ export const MOTS_CLES_EN: Record<string, string> = {
     "les-vins/notre-facon-de-faire": "Soil • seasons • vintages",
     "les-vins/cuvees": "Plots • blends",
     "les-vins/terroirs": "Soils • granite • plots",
-    "les-vins/a-table": "Dishes • moments",
     "rencontrons-garanches/les-rencontres": "Shared tables • conversations",
     "rencontrons-garanches/deguster-au-domaine": "The cellar • the wines",
     "rencontrons-garanches/decouvrir-les-vignes": "Walk • seasons",

@@ -38,10 +38,6 @@ export const SEO: Record<string, { title: string; description: string }> = {
         title: "Terroirs granitiques du Mont Brouilly",
         description: "Parcelles, sols et granit du Mont Brouilly : les terroirs du domaine de Garanches, à Odenas dans le Beaujolais.",
     },
-    "les-vins/a-table": {
-        title: "À table avec les vins de Garanches",
-        description: "Plats et moments de dégustation autour des vins de Garanches, à Odenas dans le Beaujolais.",
-    },
     "rencontrons-garanches": {
         title: "Dégustation et visites dans le Beaujolais",
         description: "Dégustation au domaine, visite des vignes, table d'hôtes et moments privés à Odenas, au pied du Mont Brouilly. Rencontrons-nous à Garanches.",

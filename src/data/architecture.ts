@@ -270,7 +270,6 @@ Des vins qui racontent Garanches, chacun à leur manière.`,
             "le-lieu/histoire",
             "les-vins/terroirs",
             "rencontrons-garanches/les-rencontres",
-            "les-vins/a-table",
         ],
     },
     {
@@ -391,15 +390,6 @@ Des terroirs différents, une même recherche d'équilibre.`,
             },
         ],
         children: ["le-lieu/le-domaine", "rencontrons-garanches/decouvrir-les-vignes"],
-    },
-    {
-        path: "les-vins/a-table",
-        label: "À table",
-        description: "Plats et moments de dégustation avec les vins de Garanches.",
-        image: "/images/smugmug/table-fromages.jpg",
-        cta: "À table",
-        blocs: [{ id: "introduction", title: "À table" }],
-        children: ["les-vins/cuvees", "rencontrons-garanches/les-rencontres"],
     },
 
     // ─────────────── RENCONTRONS GARANCHES ───────────────
@@ -738,7 +728,6 @@ const SOUS_MENUS: Record<string, { path: string; motsCles: string; label?: strin
         { path: "les-vins/notre-facon-de-faire", motsCles: "Terre • saisons • millésimes" },
         { path: "les-vins/cuvees", motsCles: "Parcelles • assemblages" },
         { path: "les-vins/terroirs", motsCles: "Sols • granit • parcelles" },
-        { path: "les-vins/a-table", motsCles: "Plats • moments" },
     ],
     "rencontrons-garanches": [
         { path: "rencontrons-garanches/les-rencontres", motsCles: "Table d'hôtes • conversations" },
