@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const entrees = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly' | 'yearly' = 'yearly', lastModified?: Date) => {
         const fr = `${baseUrl}${path === '/' ? '' : path}`;
         const en = `${baseUrl}${lienLangue(path, 'en')}`;
-        const alternates = { languages: { 'fr-FR': fr, 'en-GB': en, 'x-default': fr } };
+        const alternates = { languages: { fr, en, 'x-default': fr } };
         return [fr, en].map((url, i) => ({
             url,
             ...(lastModified && { lastModified }),

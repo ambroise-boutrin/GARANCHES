@@ -31,11 +31,12 @@ export function sansLangue(chemin: string): string {
 }
 
 // Adresses de la page dans chaque langue, pour Google (balises hreflang et adresse canonique).
+// Codes « fr » et « en » sans pays : la version anglaise vaut pour tous les anglophones (États-Unis, Danemark, Japon…), pas seulement le Royaume-Uni.
 export function alternatives(chemin: string, langue: Langue) {
     const fr = chemin || "/";
     const en = lienLangue(fr, "en");
     return {
         canonical: langue === "en" ? en : fr,
-        languages: { "fr-FR": fr, "en-GB": en, "x-default": fr },
+        languages: { fr, en, "x-default": fr },
     };
 }
