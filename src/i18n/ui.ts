@@ -102,9 +102,9 @@ const fr = {
     // Ouvert / fermé
     ouvert: "Ouvert actuellement",
     ferme: "Fermé",
-    ouvreLundi: "Ouvre Lun. 9h",
+    ouvreLundi: "Ouvre lundi 9h",
     ouvreA9h: "Ouvre à 9h",
-    ouvreDemain: "Ouvre Demain 9h",
+    ouvreDemain: "Ouvre demain 9h",
 
     // Carte
     afficherCarte: "Afficher la carte",
