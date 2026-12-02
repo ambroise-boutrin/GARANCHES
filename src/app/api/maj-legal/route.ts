@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'crypto';
 import { createClient } from '@sanity/client';
 import { apiVersion, dataset, projectId } from '@/sanity/env';
 
-// Lecture ponctuelle du studio avant mise à jour des pages légales et des infos de visite (route retirée après usage).
+// Lecture et mise à jour ponctuelles du studio : des pages légales et des infos de visite (route retirée après usage).
 export const dynamic = 'force-dynamic';
 const EMPREINTE = 'ffdeb22f8ffa510250d77a3275ebb4961acb68e32ee39cccfe37664f832bf197';
 function autorise(code: string | null) {
@@ -17,6 +17,15 @@ export async function POST(request: Request) {
     const token = process.env.SANITY_API_WRITE_TOKEN;
     if (!token) return Response.json({ erreur: 'SANITY_API_WRITE_TOKEN absent' }, { status: 503 });
     const client = createClient({ projectId, dataset, apiVersion, token, useCdn: false, perspective: 'raw' });
+    const corps = await request.json().catch(() => null);
+    if (corps?.patches?.length) {
+        const faits: string[] = [];
+        for (const p of corps.patches) {
+            await client.patch(p.id).set(p.set).commit();
+            faits.push(p.id);
+        }
+        return Response.json({ ok: true, faits });
+    }
     const legal = await client.fetch('*[_type == "pageLegale"]');
     const blocs = await client.fetch('*[_type == "bloc" && (cle match "acheter*" || cle match "rencontrons-garanches/deguster-au-domaine*" || cle match "rencontrons-garanches/decouvrir-les-vignes*")]');
     const faq = await client.fetch('*[_type == "faq"]');

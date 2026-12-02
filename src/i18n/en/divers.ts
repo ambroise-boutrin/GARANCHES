@@ -36,7 +36,7 @@ export const FAQS_EN = [
     },
     {
         question: "Do you offer visits and tastings?",
-        answer: "Yes, we welcome visitors for tastings and visits of the estate, Monday to Saturday from 9 am to 6 pm, in French or English. Booking is recommended: call us or write to us before you come.",
+        answer: "Yes, we welcome visitors for tastings and visits of the estate, Monday to Saturday from 9 am to 6 pm, in French or English. Visits are by booking only: call us or write to us before you come. Parking at the estate is easy.",
     },
     {
         question: "Can I order your wines online?",

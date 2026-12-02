@@ -7,7 +7,6 @@ import PrechargePhotos from "@/components/PrechargePhotos";
 import Footer from "@/components/Footer";
 import AgeGate from "@/components/AgeGate";
 import SmoothScroll from "@/components/SmoothScroll";
-import Script from "next/script";
 import { Providers } from "./providers";
 import CookieConsent from "@/components/CookieConsent";
 import ApercuStudio from "@/components/ApercuStudio";
@@ -191,13 +190,6 @@ export default async function RootLayout({ children, params }: Readonly<Props>) 
         </Providers>
         </ContenuProvider>
 
-
-        <Script
-          defer
-          data-domain="domainedegaranches.com"
-          src="https://plausible.io/js/script.js"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );

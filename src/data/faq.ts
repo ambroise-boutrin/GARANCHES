@@ -10,7 +10,7 @@ export const FAQS = [
     },
     {
         question: "Proposez-vous des visites et dégustations ?",
-        answer: "Oui, nous accueillons les visiteurs pour des dégustations et des visites du domaine, du lundi au samedi de 9h à 18h, en français ou en anglais. Une réservation est conseillée : appelez-nous ou écrivez-nous avant votre venue."
+        answer: "Oui, nous accueillons les visiteurs pour des dégustations et des visites du domaine, du lundi au samedi de 9h à 18h, en français ou en anglais. Les visites se font uniquement sur réservation : appelez-nous ou écrivez-nous avant votre venue. Vous pourrez vous garer sans problème au domaine."
     },
     {
         question: "Puis-je commander vos vins en ligne ?",

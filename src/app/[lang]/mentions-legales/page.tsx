@@ -51,7 +51,7 @@ export default async function MentionsLegales({ params }: Props) {
                 <p>
                     Ce site est hébergé par Vercel Inc.<br />
                     440 N Barranca Ave #4133, Covina, CA 91723, USA.<br />
-                    Site : vercel.com · Contact : vercel.com/help
+                    Téléphone : +1 559 288 7060 · Site : vercel.com
                 </p>
 
                 <h3>Crédits photo</h3>

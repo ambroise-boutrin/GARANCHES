@@ -9,6 +9,7 @@ import OpeningStatus from "@/components/OpeningStatus";
 import Telephones from "@/components/Telephones";
 import { Lignes, usePhoto, useTexte, useUi } from "@/components/Contenu";
 import { stegaClean } from "@sanity/client/stega";
+import Link from "@/components/Lien";
 
 // Clé publique Web3Forms (faite pour être visible dans la page). Les messages arrivent sur la boîte liée à la clé.
 const CLE_ENVOI = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "4fe54d16-d938-410a-934f-1dcdb35b13f6";
@@ -191,7 +192,7 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
                 </FadeIn>
 
                 <FadeIn direction="left" delay={0.4} className="min-w-0">
-                    <div id="formulaire" className="scroll-mt-28 bg-stone-50 p-6 md:p-10 border border-stone-200">
+                    <div id="formulaire" className="scroll-mt-36 bg-stone-50 p-6 md:p-10 border border-stone-200">
                         <h2 className="text-2xl md:text-3xl font-serif text-wine-900 mb-8">{isBooking ? ui.reserver : vinDemande ? boutonVin : formulaire}</h2>
 
                         {etat === "envoye" ? (
@@ -277,6 +278,10 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
                                     {copie ? ui.adresseCopiee : ui.copierAdresse}
                                 </button>
                             </div>
+                            <p className="text-xs text-gray-600 text-center mt-6">
+                                {ui.mentionDonnees}{" "}
+                                <Link href="/politique-confidentialite" className="underline underline-offset-2">{ui.voirConfidentialite}</Link>.
+                            </p>
                         </form>
                         )}
                     </div>

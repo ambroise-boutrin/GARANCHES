@@ -61,7 +61,7 @@ Téléphone : ${TELEPHONES.map((t) => `${t.nom} ${t.numero}`).join(", ")}.
 
 # ${SITE_NAME} (English)
 
-> Family wine estate in Odenas, in the Beaujolais (France), at the foot of Mont Brouilly. Independent winegrowers, hand harvesting. Wines: Brouilly, Beaujolais-Villages blanc and Bourgogne blanc. No online shop: bottles are ordered from the estate (contact form or phone) and shipped within France. Tastings and vineyard visits at the estate, booking recommended. The English version of the site is at ${en}.
+> Family wine estate in Odenas, in the Beaujolais (France), at the foot of Mont Brouilly. Independent winegrowers, hand harvesting. Wines: Brouilly, Beaujolais-Villages blanc and Bourgogne blanc. No online shop: bottles are ordered from the estate (contact form or phone) and shipped within France. Tastings and vineyard visits at the estate, by booking only. The English version of the site is at ${en}.
 
 ## Wines
 

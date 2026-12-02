@@ -504,7 +504,7 @@ Puis goûtons quelques cuvées au cœur de leur histoire.
                 // Informations pratiques reprises de l'ancienne page « Visite ».
                 body: `Le domaine est ouvert du lundi au samedi, de 9h à 18h. Il est fermé le dimanche et les jours fériés.
 
-Nous recevons avec plaisir les visiteurs individuels comme les groupes. Pour vous garantir le meilleur accueil, **une réservation est conseillée**, par téléphone ou avec le bouton ci-dessous :
+Nous recevons avec plaisir les visiteurs individuels comme les groupes, **uniquement sur réservation**, par téléphone ou avec le bouton ci-dessous :
 **Isabelle : 06 61 73 56 67**
 **Aurélie : 06 58 83 46 80**
 
@@ -514,6 +514,7 @@ Nous recevons avec plaisir les visiteurs individuels comme les groupes. Pour vou
                     { label: "Vigne et cave", value: "2 heures, 35 € par personne" },
                     { label: "Personnes", value: "2 personnes minimum" },
                     { label: "Langues", value: "Visites en français ou en anglais" },
+                    { label: "Stationnement", value: "Parking facile au domaine" },
                     { label: "Accès", value: "345 chemin de Garanches, Odenas" },
                 ],
                 booking: { label: "Réserver", sujet: "Déguster au domaine" },
@@ -547,6 +548,7 @@ Puis une dégustation de nos vins, pour retrouver dans le verre ce que nous veno
                     { label: "Vigne et cave", value: "2 heures, 35 € par personne" },
                     { label: "Personnes", value: "2 personnes minimum" },
                     { label: "Langues", value: "Visites en français ou en anglais" },
+                    { label: "Stationnement", value: "Parking facile au domaine" },
                     { label: "Accès", value: "345 chemin de Garanches, Odenas" },
                 ],
                 booking: { label: "Réserver", sujet: "Découvrir les vignes" },
@@ -653,6 +655,13 @@ Nous bâtissons ensemble, sur mesure, votre projet à Garanches.`,
         image: "/images/garanches/feuilles-automne.jpg",
         cta: "Commander nos vins",
         blocs: [
+            // Entrée des professionnels en premier : courte, elle ne retarde pas la commande des particuliers juste en dessous.
+            {
+                id: "professionnels",
+                title: "Professionnels",
+                body: `Restaurateurs, cavistes, entreprises : écrivez-nous pour recevoir nos tarifs et organiser une dégustation.`,
+                booking: { label: "Nous contacter", sujet: "Partenariat Professionnel" },
+            },
             {
                 id: "commander",
                 title: "Commander",
@@ -669,12 +678,6 @@ Il n'y a pas de paiement en ligne. Pour une grande quantité, demandez-nous un t
                 image: "/images/bouteilles/brouilly.jpg", document: true,
                 alt: "Une bouteille de Brouilly du domaine de Garanches",
                 booking: { label: "Passer commande", sujet: "Commande & Expédition" },
-            },
-            {
-                id: "professionnels",
-                title: "Professionnels",
-                body: `Restaurateurs, cavistes, entreprises : écrivez-nous pour recevoir nos tarifs et organiser une dégustation.`,
-                booking: { label: "Nous contacter", sujet: "Partenariat Professionnel" },
             },
         ],
         children: ["rencontrons-garanches/deguster-au-domaine"],

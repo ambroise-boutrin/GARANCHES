@@ -379,7 +379,7 @@ Then taste a few cuvées at the heart of their story.
                 title: "How does it work?",
                 body: `The estate is open Monday to Saturday, 9 am to 6 pm. It is closed on Sundays and French public holidays.
 
-We are happy to welcome individual visitors as well as groups. To make sure we can give you the best welcome, **booking is recommended**, by phone or with the button below:
+We are happy to welcome individual visitors as well as groups, **by booking only**, by phone or with the button below:
 **Isabelle: +33 6 61 73 56 67**
 **Aurélie: +33 6 58 83 46 80**
 
@@ -389,6 +389,7 @@ We are happy to welcome individual visitors as well as groups. To make sure we c
                     { label: "Vineyard and cellar", value: "2 hours, €35 per person" },
                     { label: "Guests", value: "2 people minimum" },
                     { label: "Languages", value: "Tours in French or English" },
+                    { label: "Parking", value: "Easy parking at the estate" },
                     ACCES,
                 ],
                 bouton: "Book",
@@ -416,6 +417,7 @@ Then a tasting of our wines, to find in the glass what we have just discovered a
                     { label: "Vineyard and cellar", value: "2 hours, €35 per person" },
                     { label: "Guests", value: "2 people minimum" },
                     { label: "Languages", value: "Tours in French or English" },
+                    { label: "Parking", value: "Easy parking at the estate" },
                     ACCES,
                 ],
                 bouton: "Book",

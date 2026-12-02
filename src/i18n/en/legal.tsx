@@ -35,7 +35,7 @@ export function MentionsLegalesEn() {
                 <p>
                     This site is hosted by Vercel Inc.<br />
                     440 N Barranca Ave #4133, Covina, CA 91723, USA.<br />
-                    Website: vercel.com · Contact: vercel.com/help
+                    Phone: +1 559 288 7060 · Website: vercel.com
                 </p>
 
                 <h3>Photo credits</h3>
@@ -58,7 +58,7 @@ export function CgvEn() {
 
                 <h3>1. Purpose</h3>
                 <p>
-                    These General Terms of Sale govern the sale of wines and related products by GFA Domaine de Garanches
+                    These General Terms of Sale govern the sale of wines and related products, as well as the visits, tastings, shared tables and events offered, by GFA Domaine de Garanches
                     (SIREN 400 409 173, R.C.S. Villefranche-Tarare), 345 chemin de Garanches, 69460 Odenas, France, contact@domainedegaranches.com,
                     to its private and professional customers. The site does not take online payments: orders are placed by email, by phone or at the estate.
                 </p>
@@ -121,7 +121,18 @@ export function CgvEn() {
                     (Articles 1641 et seq. of the French Civil Code). In case of a defect, contact us at contact@domainedegaranches.com: we will replace or refund the product concerned.
                 </p>
 
-                <h3>8. Consumer mediation (disputes)</h3>
+                <h3>8. Visits, tastings, shared tables and events</h3>
+                <p>
+                    Visits, tastings and shared tables are by booking only, by phone, by email or with the website form. Events are subject to a quote.
+                    A booking is binding once we confirm it. The price, payment method and cancellation or postponement terms are given to you at that time, or in the quote.
+                </p>
+                <p>
+                    As these leisure services take place on a set date, they carry no right of withdrawal (Article L.221-28, 12° of the French Consumer Code).
+                    If you cannot come, please let us know as early as possible. If we have to cancel, we offer you another date or refund any sums already paid.
+                    Tastings are only for people of legal drinking age (18 in France).
+                </p>
+
+                <h3>9. Consumer mediation (disputes)</h3>
                 <p>
                     In accordance with Articles L.616-1 and R.616-1 of the French Consumer Code, we offer a consumer mediation scheme.
                     If a dispute is not resolved through a prior complaint to us, you may contact the competent consumer mediator.
@@ -130,7 +141,7 @@ export function CgvEn() {
                     Details to be provided shortly.
                 </p>
 
-                <h3>9. Applicable law</h3>
+                <h3>10. Applicable law</h3>
                 <p>
                     These terms of distance selling are governed by French law.
                 </p>
@@ -148,7 +159,7 @@ export function ConfidentialiteEn() {
                 <Avertissement />
 
                 <p className="text-sm text-stone-700 mb-8">
-                    Last updated: November 2026
+                    Last updated: December 2026
                 </p>
 
                 <p>
@@ -166,10 +177,9 @@ export function ConfidentialiteEn() {
 
                 <h2 className={titre}>2. Data we receive</h2>
                 <ul className="list-disc pl-5 space-y-2">
-                    <li><strong>Your messages:</strong> the contact form opens your own email app. We therefore receive the email you send us, with your name, your email address and, if you provide them, your phone number and your message. Nothing is stored by the site itself.</li>
+                    <li><strong>Your messages:</strong> when you fill in the contact form, we receive by email your name, your email address, the subject and your message and, if you provide them, your phone number, company, preferred date and number of people. The message goes through our sending provider Web3Forms, which passes it on to us without keeping it. The site itself stores nothing. If you email us directly, we only receive your email.</li>
                     <li><strong>Your orders and bookings:</strong> if you order bottles or book a visit, we keep the information needed (name, contact details, delivery address, order details).</li>
                     <li id="tranches-age" className="scroll-mt-28"><strong>Age check:</strong> when you enter the site, we ask for your date of birth to check that you are of legal age. This date is used only in your browser and is neither sent nor stored. Only your age group (18-24, 25-34, 35-44, 45-54, 55-64, 65 and over) is added to an anonymous monthly counter, without IP address or identifier. No data can identify you.</li>
-                    <li><strong>Audience measurement:</strong> we use Plausible Analytics, a cookie-free European tool that counts page views anonymously, without following visitors from one site to another.</li>
                     <li><strong>Your browser&apos;s memory:</strong> the site keeps in your browser the fact that you have confirmed your age, your cookie choices and your choice of language, so it does not ask you again. This information stays on your device.</li>
                     <li><strong>Google Maps:</strong> on the Contact page, the map only loads if you click &quot;Show the map&quot;. Google then receives your IP address and may set its own cookies, under its own privacy policy.</li>
                 </ul>
@@ -179,7 +189,7 @@ export function ConfidentialiteEn() {
                     <li>Replying to your messages and visit requests: our legitimate interest in replying to you, or steps taken at your request before a contract.</li>
                     <li>Preparing, delivering and invoicing your orders: performance of the sales contract, and our accounting obligations.</li>
                     <li>Checking that visitors are of legal age: our legal obligation not to sell alcohol to minors.</li>
-                    <li>Anonymous statistics (age, audience): our legitimate interest in improving the site. This data does not identify you.</li>
+                    <li>Anonymous statistics (age groups): our legitimate interest in improving the site. This data does not identify you.</li>
                     <li>Google Maps: your consent, given by clicking to show the map.</li>
                 </ul>
 
@@ -190,7 +200,7 @@ export function ConfidentialiteEn() {
                 <ul className="list-disc pl-5 space-y-2">
                     <li>Vercel Inc. (United States), which hosts the site. Transfers to the United States are covered by the Data Privacy Framework and the European Commission&apos;s standard contractual clauses.</li>
                     <li>Sanity (Norway), which stores the site&apos;s texts and photos as well as the anonymous age group counter.</li>
-                    <li>Plausible Analytics (European Union), for anonymous audience measurement.</li>
+                    <li>Web3Forms (Web3Creative, India), which passes contact form messages on to our mailbox without keeping them. This transfer outside the European Union is covered by this provider's data processing agreement.</li>
                     <li>Our email provider, which receives your emails, and the carrier that delivers your order.</li>
                 </ul>
                 <p>We never sell or rent your data.</p>

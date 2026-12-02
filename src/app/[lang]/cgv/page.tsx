@@ -36,7 +36,7 @@ export default async function CGVPage({ params }: Props) {
 
                 <h3>1. Objet</h3>
                 <p>
-                    Les présentes Conditions Générales de Vente (CGV) régissent les ventes de vins et produits associés effectuées par le GFA Domaine de Garanches
+                    Les présentes Conditions Générales de Vente (CGV) régissent les ventes de vins et produits associés, ainsi que les visites, dégustations, tables d'hôtes et événements, proposés par le GFA Domaine de Garanches
                     (SIREN 400 409 173, R.C.S. Villefranche-Tarare), 345 chemin de Garanches, 69460 Odenas, contact@domainedegaranches.com,
                     auprès de ses clients particuliers et professionnels. Le site ne permet pas de payer en ligne : les commandes se passent par email, par téléphone ou au domaine.
                 </p>
@@ -72,7 +72,7 @@ export default async function CGVPage({ params }: Props) {
 
                 <h3>6. Droit de rétractation</h3>
                 <p>
-                    Conformément aux dispositions de l'article L.221-18 du Code de la Consommation, vous disposez d'un délai de rétractation de 14 jours à compter de la réception de vos produits pour exercer votre droit de rétraction sans avoir à justifier de motifs ni à payer de pénalité.
+                    Conformément aux dispositions de l'article L.221-18 du Code de la Consommation, vous disposez d'un délai de rétractation de 14 jours à compter de la réception de vos produits pour exercer votre droit de rétractation sans avoir à justifier de motifs ni à payer de pénalité.
                     Les retours sont à effectuer dans leur état d'origine et complets (bouteilles non ouvertes). Les frais de retour sont à votre charge.
                 </p>
 
@@ -99,7 +99,18 @@ export default async function CGVPage({ params }: Props) {
                     (articles 1641 et suivants du Code civil). En cas de défaut, contactez-nous à contact@domainedegaranches.com : nous remplaçons ou remboursons le produit concerné.
                 </p>
 
-                <h3>8. Médiation de la consommation (Litiges)</h3>
+                <h3>8. Visites, dégustations, tables d&apos;hôtes et événements</h3>
+                <p>
+                    Les visites, dégustations et tables d&apos;hôtes se font uniquement sur réservation, par téléphone, par email ou avec le formulaire du site. Les événements font l&apos;objet d&apos;un devis.
+                    La réservation est ferme quand nous vous la confirmons. Le prix, le mode de paiement et les conditions d&apos;annulation ou de report vous sont indiqués à ce moment-là, ou dans le devis.
+                </p>
+                <p>
+                    Ces prestations de loisirs ayant lieu à une date fixée, elles ne donnent pas droit à rétractation (article L.221-28, 12° du Code de la consommation).
+                    En cas d&apos;empêchement, prévenez-nous le plus tôt possible. Si nous devons annuler, nous vous proposons une autre date ou nous vous remboursons les sommes déjà versées.
+                    Les dégustations sont réservées aux personnes majeures.
+                </p>
+
+                <h3>9. Médiation de la consommation (Litiges)</h3>
                 <p>
                     Conformément aux articles L.616-1 et R.616-1 du code de la consommation, nous proposons un dispositif de médiation de la consommation.
                     En cas de litige non résolu par une réclamation préalable auprès de notre service client, vous pouvez contacter le médiateur de la consommation compétent.
@@ -108,7 +119,7 @@ export default async function CGVPage({ params }: Props) {
                     Coordonnées communiquées prochainement.
                 </p>
 
-                <h3>9. Loi applicable</h3>
+                <h3>10. Loi applicable</h3>
                 <p>
                     Les présentes conditions de vente à distance sont soumises à la loi française.
                 </p>
