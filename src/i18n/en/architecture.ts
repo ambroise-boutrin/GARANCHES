@@ -483,9 +483,15 @@ We get together, we talk, we celebrate... and leave with memories that last.
             },
             "comment-ca-se-passe": {
                 title: "How does it work?",
-                body: `Every event is quoted on request: we create it with you, whether you are a company or a private individual.
+                body: `**Your event, imagined together.**
 
-Tell us what you have in mind, and together we will shape the moment, the meal and the wines.`,
+Company or private guest, you come with a wish, a date, an occasion...
+
+We take the time to talk it over with you, then we shape the moment: the setting, the menu, the wines of the estate.
+
+Every event is unique, and so is every quote.
+
+**Up to about twenty guests, a moment designed for you, and you alone.**`,
                 pratique: [
                     { label: "Dates", value: A_PRECISER },
                     { label: "Guests", value: "Up to about twenty" },

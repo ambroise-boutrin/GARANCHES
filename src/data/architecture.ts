@@ -629,9 +629,15 @@ On se retrouve, on échange, on célèbre... et l'on repart avec des souvenirs q
             {
                 id: "comment-ca-se-passe",
                 title: "Comment ça se passe ?",
-                body: `Chaque événement est sur devis : nous le créons avec vous, que vous soyez une entreprise ou un particulier.
+                body: `**Votre événement, nous l'imaginons ensemble.**
 
-Dites-nous ce que vous imaginez, nous construisons ensemble le moment, le repas et les vins.`,
+Entreprise ou particulier, vous arrivez avec une envie, une date, une occasion...
+
+Nous prenons le temps d'en parler avec vous, puis nous composons le moment : le lieu, le menu, les vins du domaine.
+
+Chaque événement est unique, chaque devis aussi.
+
+**Jusqu'à une vingtaine de personnes, un moment pensé pour vous, rien que pour vous.**`,
                 pratique: [
                     { label: "Dates", value: "À préciser" },
                     { label: "Personnes", value: "Jusqu'à une vingtaine" },
