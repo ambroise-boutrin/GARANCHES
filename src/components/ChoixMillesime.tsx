@@ -99,7 +99,7 @@ export default function ChoixMillesime({
                             <h2 className="normal-case tracking-normal text-3xl md:text-5xl font-serif text-red-900 mb-6 leading-tight">{nomMillesime(w)}</h2>
                             {w.description && <RichText text={w.description} className="text-gray-800 leading-relaxed text-base md:text-lg" />}
                             <div className="mt-8">
-                                <Caracteristiques items={communs} />
+                                <Caracteristiques items={[...communs, { label: ui.alcool, value: w.alcohol }]} />
                             </div>
                             {w.parcelle && (
                                 <div className="mt-10">

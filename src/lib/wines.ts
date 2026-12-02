@@ -8,8 +8,9 @@ import { stegaClean } from "next-sanity";
 
 // Catalogue : les vins du studio Sanity, sinon la liste statique (avant le premier import, ou si Sanity ne répond pas).
 // Aucun prix ne doit apparaître sur le site, même dans le code des pages : le prix, le stock et la mention
-// des sulfites, ainsi que le degré d'alcool (choix du domaine de ne pas l'afficher), restent dans le studio (pour la future boutique) mais ne sont jamais envoyés aux pages.
-function sansPrix({ price, prix, stock, allergens, alcohol, ...vin }: any): any {
+// des sulfites restent dans le studio (pour la future boutique) mais ne sont jamais envoyés aux pages.
+// Le degré d'alcool est affiché par millésime sur la fiche du vin (demande du domaine, 2 décembre 2026).
+function sansPrix({ price, prix, stock, allergens, ...vin }: any): any {
     return vin;
 }
 

@@ -456,13 +456,20 @@ On goûte, on échange, on rit, les conversations s'animent... et les affinités
             {
                 id: "comment-ca-se-passe",
                 title: "Comment ça se passe ?",
+                body: `Nos tables d'hôtes se déroulent en mars, juin, octobre et décembre, sur réservation. Les dates sont annoncées sur notre site un à deux mois à l'avance.
+
+À partir de huit personnes, nous pouvons également convenir ensemble d'une date de votre choix.
+
+Nous vous accueillons vers 11 h pour une visite des vignes et du cuvage.
+
+Vers 13 h, nous passons à table pour un déjeuner accompagné d'une dégustation des vins du domaine.`,
                 pratique: [
                     { label: "Durée", value: "4 heures" },
                     { label: "Personnes", value: "De 8 à 14 personnes" },
                     { label: "Tarif", value: "50 € par personne, 4 vins compris" },
                     { label: "Accès", value: "345 chemin de Garanches, Odenas" },
                 ],
-                booking: { label: "Réserver", sujet: "Les tables d'hôtes" },
+                booking: { label: "Réservons notre table", sujet: "Les tables d'hôtes" },
             },
         ],
         children: ["rencontrons-garanches/deguster-au-domaine", "rencontrons-garanches/experiences-privees"],
@@ -619,22 +626,20 @@ On se retrouve, on échange, on célèbre... et l'on repart avec des souvenirs q
             {
                 id: "comment-ca-se-passe",
                 title: "Comment ça se passe ?",
-                body: `**Votre événement, nous l'imaginons ensemble.**
+                body: `Tout commence par un échange.
 
-Entreprise ou particulier, vous arrivez avec une envie, une date, une occasion...
+Vous nous parlez de votre projet, de vos envies, du nombre de convives et de l'esprit que vous souhaitez donner à cette rencontre.
 
-Nous prenons le temps d'en parler avec vous, puis nous composons le moment : le lieu, le menu, les vins du domaine.
+Ensemble, nous imaginons le déroulement de votre événement, les découvertes, le menu et les vins qui l'accompagneront.
 
-Chaque événement est unique, chaque devis aussi.
-
-**Jusqu'à une vingtaine de personnes, un moment pensé pour vous, rien que pour vous.**`,
+Nous bâtissons ensemble, sur mesure, votre projet à Garanches.`,
                 pratique: [
                     { label: "Dates", value: "À préciser" },
                     { label: "Personnes", value: "Jusqu'à une vingtaine" },
                     { label: "Tarifs", value: "Sur devis" },
                     { label: "Accès", value: "345 chemin de Garanches, Odenas" },
                 ],
-                booking: { label: "Réserver", sujet: "Événements" },
+                booking: { label: "Parlons de votre projet", sujet: "Événements" },
             },
         ],
         children: ["rencontrons-garanches/les-rencontres", "carnets"],

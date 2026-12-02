@@ -28,6 +28,7 @@ export const PRODUCTS: {
         vinification: "Ce Brouilly est élevé en plusieurs cuvées.\n\n**Cuvée Le musée**\nLe musée est une vieille vigne sur un sol sablonneux granitique, rose principalement. Cette caractéristique donne des vins plus tendus et plus frais, avec une bouche acidulée : fraise des bois, cassis, framboise. L'exposition au sud apporte une floraison plus précoce, des baies mûres plus rapidement et une richesse aromatique intense. L'ensoleillement et le sable donnent de la légèreté au vin et permettent de l'apprécier dès sa jeunesse.\n\n**Cuvée Le parc**\nLe parc est exposé à l'est, sur un sol plus argilo-granitique, ce qui donne au vin plus d'ampleur et de profondeur en bouche. Le fruit reste frais mais plus juteux, avec des parfums de cerise intense et d'épices douces et poivrées.\n\n**Cuvée Fûts, 24 mois d'élevage en demi-muid**\nUn nez généreux aux arômes de fruits noirs mûrs et de cerise juteuse, accompagné de délicates notes fumées et vanillées, relevées de nuances de café et de cacao. La bouche, ample et charnue, révèle une belle richesse fruitée. Le bois, parfaitement intégré, accompagne le vin avec élégance, sans masquer l'expression du fruit.",
         image: "/images/bouteilles/brouilly-2024.jpg",
         tags: ["Gamay"],
+        alcohol: "12 %",
         volume: "75cl",
         allergens: "Contient des sulfites"
     },
@@ -40,6 +41,7 @@ export const PRODUCTS: {
         description: "Un beau vin de garde.\n\nUn nez de fraises fraîchement écrasées et de petits fruits rouges. Une bouche solaire, pleine d’énergie, portée par une belle intensité et des tanins fins. La finale, fraîche et salivante, invite à prolonger la conversation… et le plaisir du partage.",
         image: "/images/bouteilles/brouilly.jpg",
         tags: ["Gamay"],
+        alcohol: "13 %",
         volume: "75cl",
         allergens: "Contient des sulfites"
     },
@@ -65,6 +67,7 @@ export const PRODUCTS: {
         description: "Un millésime solaire, qui donne au vin des notes de fruits exotiques.\n\nMiellé, suave et gourmand, les fleurs prédominent au nez comme en bouche. La poire, l'ananas et l'abricot, frais et légèrement acidulés, apportent de la complexité à la dégustation.",
         image: "/images/bouteilles/bourgogne-blanc.jpg",
         tags: ["Chardonnay"],
+        alcohol: "13 %",
         volume: "75cl",
         allergens: "Contient des sulfites"
     },
@@ -77,7 +80,7 @@ export const PRODUCTS: {
         description: "Un vrai Beaujolais de printemps.\n\nLe Beaujolais-Villages blanc présente un équilibre attrayant, floral, fruité et acidulé. Citron, acacia et fleurs d'aubépine sont l'identité même de ce vin, avec une finale fraîche et salivante.",
         image: "/images/bouteilles/beaujolais-villages-blanc.jpg",
         tags: [],
-        alcohol: "12 %",
+        alcohol: "13 %",
         volume: "75cl",
         allergens: "Contient des sulfites"
     },

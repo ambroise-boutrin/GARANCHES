@@ -338,13 +338,20 @@ At the end of the meal, addresses are swapped and reunions planned... sometimes 
             },
             "comment-ca-se-passe": {
                 title: "How does it work?",
+                body: `Our shared tables take place in March, June, October and December, by reservation. Dates are announced on our website one to two months in advance.
+
+For groups of eight or more, we can also agree together on a date of your choice.
+
+We welcome you around 11 am for a tour of the vineyards and the vat house.
+
+Around 1 pm, we sit down to lunch, with a tasting of the estate's wines.`,
                 pratique: [
                     { label: "Duration", value: "4 hours" },
                     { label: "Guests", value: "8 to 14 people" },
                     { label: "Rate", value: "€50 per person, 4 wines included" },
                     ACCES,
                 ],
-                bouton: "Book",
+                bouton: "Book a seat at our table",
             },
         },
     },
@@ -474,22 +481,20 @@ We get together, we talk, we celebrate... and leave with memories that last.
             },
             "comment-ca-se-passe": {
                 title: "How does it work?",
-                body: `**Your event, imagined together.**
+                body: `It all starts with a conversation.
 
-Company or private guest, you come with a wish, a date, an occasion...
+You tell us about your project, your wishes, the number of guests and the spirit you would like to give this gathering.
 
-We take the time to talk it over with you, then we shape the moment: the setting, the menu, the wines of the estate.
+Together, we imagine how your event will unfold, the discoveries, the menu and the wines that will go with it.
 
-Every event is unique, and so is every quote.
-
-**Up to about twenty guests, a moment designed for you, and you alone.**`,
+Together, we build your project at Garanches, made to measure.`,
                 pratique: [
                     { label: "Dates", value: A_PRECISER },
                     { label: "Guests", value: "Up to about twenty" },
                     { label: "Rates", value: "Quote on request" },
                     ACCES,
                 ],
-                bouton: "Book",
+                bouton: "Let's talk about your project",
             },
         },
     },
