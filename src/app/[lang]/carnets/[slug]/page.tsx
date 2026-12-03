@@ -7,7 +7,7 @@ import { PortableText, type PortableTextComponents } from "next-sanity";
 import { getCarnet, getCarnets } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
 import { SITE_NAME, WINERY_ID, absolu, filAriane, partage } from "@/lib/site";
-import { contenuInsecable, insecables, numeroCarnet, surTitreCarnet } from "@/lib/carnets";
+import { contenuInsecable, descriptionCarnet, insecables, numeroCarnet, surTitreCarnet, themeLabel } from "@/lib/carnets";
 import { flou } from "@/data/flous";
 import { CODE_LANGUE, alternatives, lienLangue } from "@/lib/langue";
 import { definirLangue } from "@/lib/langueServeur";
@@ -24,12 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!carnet) return {};
     return {
         title: [numeroCarnet(carnet.numero), carnet.titre].filter(Boolean).join(" · "),
-        description: carnet.extrait,
+        description: descriptionCarnet(carnet),
         alternates: alternatives(`/carnets/${params.slug}`, langue),
         ...partage({
             chemin: `/carnets/${params.slug}`,
             titre: `${carnet.titre} | ${SITE_NAME}`,
-            description: carnet.extrait,
+            description: descriptionCarnet(carnet),
             image: carnet.image?.asset ? urlFor(carnet.image).width(1200).height(630).url() : undefined,
             type: "article",
         }),
@@ -75,15 +75,18 @@ export default async function CarnetPage({ params }: Props) {
                         {
                             "@context": "https://schema.org",
                             "@type": "BlogPosting",
-                            headline: carnet.titre,
-                            description: carnet.extrait,
+                            headline: [numeroCarnet(carnet.numero), carnet.titre].filter(Boolean).join(" · "),
+                            description: descriptionCarnet(carnet),
+                            ...(themeLabel(carnet.theme) && { articleSection: themeLabel(carnet.theme) }),
+                            isPartOf: { "@type": "Blog", name: "Les Carnets de Garanches", url: absolu(lienLangue("/carnets", langue)) },
                             // Les Carnets sont écrits en français, même sur la version anglaise.
                             inLanguage: CODE_LANGUE.fr,
                             url: absolu(lienLangue(`/carnets/${params.slug}`, langue)),
                             mainEntityOfPage: absolu(lienLangue(`/carnets/${params.slug}`, langue)),
-                            ...(carnet.date && { datePublished: carnet.date }),
+                            // Pas de datePublished : la date du studio ne sert qu'à ranger les carnets (dates LinkedIn inconnues).
                             ...(carnet.image?.asset && { image: urlFor(carnet.image).width(1200).url() }),
-                            author: { "@id": WINERY_ID },
+                            // Les Carnets sont écrits par Isabelle Stagnara, associée gérante du domaine.
+                            author: { "@type": "Person", name: "Isabelle Stagnara", jobTitle: "Associée gérante", worksFor: { "@id": WINERY_ID } },
                             publisher: { "@id": WINERY_ID },
                         },
                         filAriane([

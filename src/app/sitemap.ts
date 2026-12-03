@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Chaque page existe en français (/…) et en anglais (/en/…) : les deux adresses sont listées,
     // chacune avec le lien vers l'autre langue, pour que Google montre la bonne version à chacun.
-    // Pas de date de modification inventée : Google ne retient que des dates fiables (ici, celles des Carnets).
+    // Pas de date de modification inventée : Google ne retient que des dates fiables (les dates des Carnets ne servent qu'à les ranger, elles ne sont pas fiables).
     const entrees = (path: string, priority: number, changeFrequency: 'weekly' | 'monthly' | 'yearly' = 'yearly', lastModified?: Date) => {
         const fr = `${baseUrl}${path === '/' ? '' : path}`;
         const en = `${baseUrl}${lienLangue(path, 'en')}`;
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...wines.flatMap((wine: any) => entrees(cuveeHref(wine), 0.7, 'monthly')),
         // Les Carnets n'entrent dans le plan du site qu'avec un premier carnet publié.
         ...(carnets.length ? entrees('/carnets', 0.8, 'weekly') : []),
-        ...carnets.flatMap((c: any) => entrees(`/carnets/${c.slug}`, 0.6, 'yearly', c.date ? new Date(c.date) : undefined)),
+        ...carnets.flatMap((c: any) => entrees(`/carnets/${c.slug}`, 0.6, 'yearly')),
         ...entrees('/contact', 0.6),
         ...entrees('/mentions-legales', 0.3),
         ...entrees('/cgv', 0.3),
