@@ -164,7 +164,7 @@ export function ConfidentialiteEn() {
 
                 <p>
                     This policy explains what personal data we receive through this site, why, how long we keep it and what your rights are.
-                    This site contains no advertising and no tracking cookies, and you do not need to create an account.
+                    This site contains no advertising, no visitor statistics and no tracking cookies, and you do not need to create an account. It only uses cookies that are essential for it to work, which do not require consent: that is why no cookie banner is shown.
                 </p>
 
                 <h2 className={titre}>1. Data controller</h2>
@@ -180,7 +180,7 @@ export function ConfidentialiteEn() {
                     <li><strong>Your messages:</strong> when you fill in the contact form, we receive by email your name, your email address, the subject and your message and, if you provide them, your phone number, company, preferred date and number of people. The message goes through our sending provider Web3Forms, which passes it on to us without keeping it. The site itself stores nothing. If you email us directly, we only receive your email.</li>
                     <li><strong>Your orders and bookings:</strong> if you order bottles or book a visit, we keep the information needed (name, contact details, delivery address, order details).</li>
                     <li id="tranches-age" className="scroll-mt-28"><strong>Age check:</strong> when you enter the site, we ask for your date of birth to check that you are of legal age. This date is used only in your browser and is neither sent nor stored. Only your age group (18-24, 25-34, 35-44, 45-54, 55-64, 65 and over) is added to an anonymous monthly counter, without IP address or identifier. No data can identify you.</li>
-                    <li><strong>Your browser&apos;s memory:</strong> the site keeps in your browser the fact that you have confirmed your age, your cookie choices and your choice of language, so it does not ask you again. This information stays on your device.</li>
+                    <li><strong>Your browser&apos;s memory:</strong> the site keeps in your browser (cookies &quot;age-confirmed&quot; and &quot;langue&quot;) the fact that you have confirmed your age and your choice of language, so it does not ask you again. This information stays on your device, is never used for tracking and is strictly necessary for the service you request, so it does not require your consent.</li>
                     <li><strong>Google Maps:</strong> on the Contact page, the map only loads if you click &quot;Show the map&quot;. Google then receives your IP address and may set its own cookies, under its own privacy policy.</li>
                 </ul>
 
@@ -209,7 +209,7 @@ export function ConfidentialiteEn() {
                 <ul className="list-disc pl-5 space-y-2">
                     <li><strong>Messages and requests:</strong> at most 3 years after our last exchange.</li>
                     <li><strong>Orders and invoices:</strong> 10 years (accounting obligation).</li>
-                    <li><strong>Your browser&apos;s memory:</strong> until you clear it, and at most 13 months for your cookie choices.</li>
+                    <li><strong>Your browser&apos;s memory:</strong> the cookies expire after 12 months; the rest is kept until you clear your browser data.</li>
                 </ul>
 
                 <h2 className={titre}>6. Your rights</h2>

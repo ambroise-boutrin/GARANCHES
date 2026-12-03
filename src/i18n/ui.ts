@@ -1,6 +1,6 @@
 import type { Langue } from "@/lib/langue";
 
-// Mots fixes de l'interface (menus, formulaire, vérification d'âge, cookies…), en français et en anglais.
+// Mots fixes de l'interface (menus, formulaire, vérification d'âge…), en français et en anglais.
 // Les textes modifiables dans le studio sont ailleurs (src/data/textes.ts et src/i18n/en/textes.ts).
 
 const fr = {
@@ -133,25 +133,6 @@ const fr = {
     // Ordre des cases de la date de naissance : jour, mois, année en français.
     ordreDate: ["jour", "mois", "annee"] as ("jour" | "mois" | "annee")[],
 
-    // Cookies
-    cookiesBandeau: "Ce site n’utilise ni publicité ni cookie de suivi : il retient seulement la vérification de votre âge et vos choix.",
-    personnaliser: "Personnaliser",
-    refuser: "Refuser",
-    accepter: "Accepter",
-    cookiesTitre: "Préférences des cookies",
-    cookiesSousTitre: "Gérez vos choix de consentement.",
-    necessaires: "Nécessaires",
-    toujoursActif: "Toujours actif",
-    necessairesTexte: "Indispensables au bon fonctionnement du site (vérification d'âge, sécurité).",
-    analytiques: "Analytiques",
-    analytiquesTexte: "Nous permettent de mesurer l'audience (Google Analytics, etc.).",
-    nonUtilise: "Non utilisé actuellement.",
-    marketing: "Marketing",
-    marketingTexte: "Publicités ciblées.",
-    toutRefuser: "Tout refuser",
-    sauvegarder: "Sauvegarder",
-    gererCookies: "Gérer les cookies",
-    activer: "Activer ou désactiver",
 
     // Carnets
     themes: "Thèmes",
@@ -298,24 +279,6 @@ const en: TextesUi = {
     enSavoirPlus: "Learn more",
     ordreDate: ["jour", "mois", "annee"],
 
-    cookiesBandeau: "This site uses no advertising and no tracking cookies: it only remembers your age check and your choices.",
-    personnaliser: "Customise",
-    refuser: "Decline",
-    accepter: "Accept",
-    cookiesTitre: "Cookie preferences",
-    cookiesSousTitre: "Manage your consent choices.",
-    necessaires: "Necessary",
-    toujoursActif: "Always on",
-    necessairesTexte: "Essential for the site to work (age check, security).",
-    analytiques: "Analytics",
-    analytiquesTexte: "Let us measure our audience (Google Analytics, etc.).",
-    nonUtilise: "Not currently used.",
-    marketing: "Marketing",
-    marketingTexte: "Targeted advertising.",
-    toutRefuser: "Decline all",
-    sauvegarder: "Save",
-    gererCookies: "Manage cookies",
-    activer: "Turn on or off",
 
     themes: "Themes",
     tous: "All",

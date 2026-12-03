@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import AgeGate from "@/components/AgeGate";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Providers } from "./providers";
-import CookieConsent from "@/components/CookieConsent";
 import ApercuStudio from "@/components/ApercuStudio";
 import { ContenuProvider } from "@/components/Contenu";
 import { getContenuSite } from "@/sanity/lib/contenu";
@@ -180,8 +179,8 @@ export default async function RootLayout({ children, params }: Readonly<Props>) 
 
         <ContenuProvider value={contenu}>
         <Providers>
-          {/* Dans l'aperçu du studio, pas de vérification d'âge ni de bandeau cookies : la page s'affiche directement. */}
-          {apercu ? <ApercuStudio /> : <><AgeGate /><CookieConsent /></>}
+          {/* Dans l'aperçu du studio, pas de vérification d'âge : la page s'affiche directement. */}
+          {apercu ? <ApercuStudio /> : <AgeGate />}
           <SmoothScroll />
           <Navbar />
           <PrechargePhotos />

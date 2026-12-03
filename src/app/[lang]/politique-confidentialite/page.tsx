@@ -38,7 +38,7 @@ export default async function PolitiqueConfidentialite({ params }: Props) {
 
                 <p>
                     Cette politique explique quelles données personnelles nous recevons par ce site, pourquoi, combien de temps nous les gardons et quels sont vos droits.
-                    Ce site ne contient ni publicité ni cookie de suivi, et vous n'avez pas besoin de créer de compte.
+                    Ce site ne contient ni publicité, ni statistiques de visite, ni cookie de suivi, et vous n'avez pas besoin de créer de compte. Il n'utilise que des cookies indispensables à son fonctionnement, dispensés de consentement : c'est pourquoi aucun bandeau de cookies ne vous est présenté.
                 </p>
 
                 <h2 className="text-xl font-serif text-wine-800 mt-8 mb-4">1. Responsable du traitement</h2>
@@ -54,7 +54,7 @@ export default async function PolitiqueConfidentialite({ params }: Props) {
                     <li><strong>Vos messages :</strong> quand vous remplissez le formulaire de contact, nous recevons par email votre nom, votre adresse email, le sujet et votre message et, si vous les indiquez, votre téléphone, votre société, la date souhaitée et le nombre de personnes. Le message passe par notre prestataire d'envoi Web3Forms, qui nous le transmet sans le conserver. Le site lui-même n'enregistre rien. Si vous nous écrivez directement par email, nous recevons seulement votre email.</li>
                     <li><strong>Vos commandes et réservations :</strong> si vous nous commandez des bouteilles ou réservez une visite, nous gardons les informations utiles (nom, coordonnées, adresse de livraison, détail de la commande).</li>
                     <li id="tranches-age" className="scroll-mt-28"><strong>Vérification de l'âge :</strong> à l'entrée du site, nous vous demandons votre date de naissance pour vérifier que vous êtes majeur. Cette date est utilisée uniquement dans votre navigateur et n'est ni transmise ni conservée. Seule votre tranche d'âge (18-24, 25-34, 35-44, 45-54, 55-64, 65 ans et plus) est ajoutée à un compteur mensuel anonyme, sans adresse IP ni identifiant. Aucune donnée ne permet de vous identifier.</li>
-                    <li><strong>Mémoire de votre navigateur :</strong> le site garde dans votre navigateur le fait que vous avez confirmé votre âge, vos choix sur les cookies et votre choix de langue, pour ne pas vous les redemander. Ces informations restent sur votre appareil.</li>
+                    <li><strong>Mémoire de votre navigateur :</strong> le site garde dans votre navigateur (cookies « age-confirmed » et « langue ») le fait que vous avez confirmé votre âge et votre choix de langue, pour ne pas vous les redemander. Ces informations restent sur votre appareil, ne servent à aucun suivi et sont strictement nécessaires au service que vous demandez : elles ne nécessitent donc pas votre consentement.</li>
                     <li><strong>Carte Google Maps :</strong> sur la page Contact, la carte ne se charge que si vous cliquez sur « Afficher la carte ». Google reçoit alors votre adresse IP et peut déposer ses propres cookies, selon sa politique de confidentialité.</li>
                 </ul>
 
@@ -83,7 +83,7 @@ export default async function PolitiqueConfidentialite({ params }: Props) {
                 <ul className="list-disc pl-5 space-y-2">
                     <li><strong>Messages et demandes :</strong> 3 ans au plus après notre dernier échange.</li>
                     <li><strong>Commandes et factures :</strong> 10 ans (obligation comptable).</li>
-                    <li><strong>Mémoire de votre navigateur :</strong> jusqu'à ce que vous l'effaciez, et au plus 13 mois pour vos choix sur les cookies.</li>
+                    <li><strong>Mémoire de votre navigateur :</strong> les cookies expirent au bout de 12 mois ; le reste est gardé jusqu'à ce que vous effaciez les données de votre navigateur.</li>
                 </ul>
 
                 <h2 className="text-xl font-serif text-wine-800 mt-8 mb-4">6. Vos droits</h2>
