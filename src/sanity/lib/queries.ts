@@ -89,11 +89,14 @@ const nettoyerCarnet = (c: any) => c && { ...c, slug: stegaClean(c.slug), date: 
 
 export async function getCarnets(limit?: number) {
     try {
-        const range = limit ? `[0...${limit}]` : '';
-        const carnets = await sanityFetch<any[]>(
-            `*[_type == "carnet" && defined(slug.current)] | order(date desc, numero desc) ${range} { ${CARNET_FIELDS} }`
-        );
-        return carnets.map(nettoyerCarnet);
+        const carnets = (await sanityFetch<any[]>(
+            `*[_type == "carnet" && defined(slug.current)] | order(date desc, numero desc) { ${CARNET_FIELDS} }`
+        )).map(nettoyerCarnet);
+        // Les carnets numérotés se rangent toujours par numéro (n°041 publié après n°042 se place quand même sous lui) ;
+        // les carnets sans numéro gardent la place que leur donne leur date.
+        const numerotes = carnets.filter((c) => typeof c.numero === 'number').sort((a, b) => b.numero - a.numero);
+        const ranges = carnets.map((c) => (typeof c.numero === 'number' ? numerotes.shift() : c));
+        return limit ? ranges.slice(0, limit) : ranges;
     } catch (error) {
         console.error('Sanity: carnets indisponibles', error);
         return [];
