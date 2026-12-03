@@ -23,8 +23,18 @@ export function surTitreCarnet(c: { numero?: number | null; theme?: string; date
 }
 
 // Même chose dans le texte riche d'un carnet (blocs du studio).
+// Texte collé dans le studio : une ligne = un paragraphe, les lignes vides et les lignes de hashtags sont ignorées.
+const texteBloc = (b: any) => (b.children || []).map((s: any) => s.text || "").join("").trim();
 export function contenuInsecable(contenu: any[] | undefined) {
-    return contenu?.map((b) => (b?._type === "block" ? { ...b, children: b.children?.map((s: any) => ({ ...s, text: insecables(s.text) })) } : b));
+    return contenu
+        ?.flatMap((b: any) => {
+            if (b?._type !== "block" || b.children?.length !== 1 || !String(b.children[0].text || "").includes("\n")) return [b];
+            return String(b.children[0].text)
+                .split("\n")
+                .map((ligne: string, i: number) => ({ ...b, _key: `${b._key}-${i}`, children: [{ ...b.children[0], _key: `${b.children[0]._key}-${i}`, text: ligne }] }));
+        })
+        .filter((b: any) => b?._type !== "block" || (texteBloc(b) !== "" && !/^(#[\p{L}\p{N}_]+\s*)+$/u.test(texteBloc(b))))
+        .map((b: any) => (b?._type === "block" ? { ...b, children: b.children?.map((s: any) => ({ ...s, text: insecables(s.text) })) } : b));
 }
 
 // Description Google (~155 signes) : l'extrait, complété par les premières phrases du carnet.
