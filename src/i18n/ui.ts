@@ -140,6 +140,9 @@ const fr = {
     carnetsBientot: "Les premiers carnets arrivent bientôt.",
     carnetsTitre: "Les Carnets de Garanches",
     carnetsEnFrancais: "",
+    carnetPrecedent: "Carnet précédent",
+    carnetSuivant: "Carnet suivant",
+    tousLesCarnets: "Tous les carnets",
 
     // Page introuvable
     introuvableTitre: "Page introuvable",
@@ -285,6 +288,9 @@ const en: TextesUi = {
     carnetsBientot: "The first notebooks are coming soon.",
     carnetsTitre: "The Garanches Notebooks",
     carnetsEnFrancais: "Our notebooks are written in French.",
+    carnetPrecedent: "Previous notebook",
+    carnetSuivant: "Next notebook",
+    tousLesCarnets: "All notebooks",
 
     introuvableTitre: "Page not found",
     introuvableTexte: "This page does not exist or has moved. The estate is still here, though: find your way back through one of these doors.",

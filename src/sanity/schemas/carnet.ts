@@ -19,8 +19,15 @@ export default {
             validation: (Rule: any) => Rule.required(),
         },
         {
+            name: 'numero',
+            title: 'Numéro du carnet',
+            description: 'Affiché « Carnet n°040 ». Laisser vide pour un carnet sans numéro.',
+            type: 'number',
+        },
+        {
             name: 'date',
             title: 'Date',
+            description: 'Sert seulement à ranger les carnets (le plus récent en premier) ; elle n’est pas affichée sur le site.',
             type: 'date',
             validation: (Rule: any) => Rule.required(),
         },
@@ -55,11 +62,19 @@ export default {
                 },
             ],
         },
+        {
+            name: 'signature',
+            title: 'Signature de fin',
+            description: 'Exemple : « Garanches. Une histoire de terre, de temps et de transmission. »',
+            type: 'string',
+        },
     ],
     orderings: [
+        { title: 'Numéro, du plus récent', name: 'numeroDesc', by: [{ field: 'numero', direction: 'desc' }] },
         { title: 'Date, du plus récent', name: 'dateDesc', by: [{ field: 'date', direction: 'desc' }] },
     ],
     preview: {
-        select: { title: 'titre', subtitle: 'date', media: 'image' },
+        select: { title: 'titre', numero: 'numero', date: 'date', media: 'image' },
+        prepare: ({ title, numero, date, media }: any) => ({ title, subtitle: numero ? `Carnet n°${String(numero).padStart(3, '0')}` : date, media }),
     },
 };

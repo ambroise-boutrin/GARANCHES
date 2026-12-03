@@ -83,15 +83,15 @@ export async function getBlocs(langue: 'fr' | 'en' = 'fr'): Promise<Record<strin
     }
 }
 
-const CARNET_FIELDS = `titre, "slug": slug.current, date, theme, image, extrait`;
+const CARNET_FIELDS = `titre, "slug": slug.current, numero, date, theme, "image": image${PHOTO}, "ratio": image.asset->metadata.dimensions.aspectRatio, "largeur": image.asset->metadata.dimensions.width, extrait`;
 
-const nettoyerCarnet = (c: any) => c && { ...c, slug: stegaClean(c.slug), date: stegaClean(c.date), theme: stegaClean(c.theme) };
+const nettoyerCarnet = (c: any) => c && { ...c, slug: stegaClean(c.slug), date: stegaClean(c.date), theme: stegaClean(c.theme), numero: stegaClean(c.numero) };
 
 export async function getCarnets(limit?: number) {
     try {
         const range = limit ? `[0...${limit}]` : '';
         const carnets = await sanityFetch<any[]>(
-            `*[_type == "carnet" && defined(slug.current)] | order(date desc) ${range} { ${CARNET_FIELDS} }`
+            `*[_type == "carnet" && defined(slug.current)] | order(date desc, numero desc) ${range} { ${CARNET_FIELDS} }`
         );
         return carnets.map(nettoyerCarnet);
     } catch (error) {
@@ -103,7 +103,7 @@ export async function getCarnets(limit?: number) {
 export async function getCarnet(slug: string) {
     try {
         return nettoyerCarnet(await sanityFetch(
-            `*[_type == "carnet" && slug.current == $slug][0]{ ${CARNET_FIELDS}, contenu }`,
+            `*[_type == "carnet" && slug.current == $slug][0]{ ${CARNET_FIELDS}, contenu, signature }`,
             { slug }
         ));
     } catch (error) {
