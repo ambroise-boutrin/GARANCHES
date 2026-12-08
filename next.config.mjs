@@ -1,9 +1,9 @@
 // Adresse officielle du site (même règle que src/lib/site.ts).
-const SITE_URL_PAR_DEFAUT = 'https://garanches.vercel.app';
+const SITE_URL_PAR_DEFAUT = 'https://www.domainedegaranches.com';
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || SITE_URL_PAR_DEFAUT).replace(/\/+$/, '');
 const SITE_HOST = new URL(SITE_URL).host;
 
-// Dès que le vrai domaine est branché, l'adresse garanches.vercel.app y renvoie (une seule adresse pour Google).
+// L'adresse garanches.vercel.app renvoie vers le vrai domaine (une seule adresse pour Google).
 const versDomaine = SITE_HOST === 'garanches.vercel.app' ? [] : [
     { source: '/:path*', has: [{ type: 'host', value: 'garanches.vercel.app' }], destination: `${SITE_URL}/:path*`, permanent: true },
 ];

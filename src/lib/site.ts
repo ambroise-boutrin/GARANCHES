@@ -2,10 +2,9 @@ import { LOCALE_OG, LANGUES, lienLangue, type Langue } from "@/lib/langue";
 import { langueCourante } from "@/lib/langueServeur";
 
 // Adresse publique du site, utilisée pour Google (adresses canoniques, plan du site, partages).
-// Tant que domainedegaranches.com affiche encore l'ancien site, on reste sur l'adresse Vercel.
-// Le jour où le domaine pointe vers ce site : remplacer SITE_URL_PAR_DEFAUT ici ET dans
-// next.config.mjs par "https://www.domainedegaranches.com" (avec www, adresse principale choisie dans Vercel) (ou définir NEXT_PUBLIC_SITE_URL dans Vercel).
-const SITE_URL_PAR_DEFAUT = "https://garanches.vercel.app";
+// Domaine branché sur Vercel le 8 décembre 2026 : www.domainedegaranches.com est l'adresse principale
+// (même valeur dans next.config.mjs ; NEXT_PUBLIC_SITE_URL dans Vercel peut la remplacer).
+const SITE_URL_PAR_DEFAUT = "https://www.domainedegaranches.com";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || SITE_URL_PAR_DEFAUT).replace(/\/+$/, "");
 export const SITE_NAME = "Domaine de Garanches";
