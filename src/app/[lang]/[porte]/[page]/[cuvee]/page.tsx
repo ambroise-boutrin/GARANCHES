@@ -13,7 +13,7 @@ import { nomMillesime, separeLieuDit } from "@/lib/wineSlug";
 import { getContenuSite } from "@/sanity/lib/contenu";
 import { photoDe, texteDe } from "@/lib/contenu";
 import { SITE_NAME, WINERY_ID, absolu, filAriane, partage } from "@/lib/site";
-import { alternatives, lienLangue } from "@/lib/langue";
+import { CODE_LANGUE, alternatives, lienLangue } from "@/lib/langue";
 import { definirLangue } from "@/lib/langueServeur";
 import { UI } from "@/i18n/ui";
 
@@ -104,19 +104,25 @@ export default async function CuveePage({ params }: Props) {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
-                    __html: serialiserJsonLd(gamme.millesimes.map((w) => ({
+                    // Pas de type « Product » : Google l'exige avec un prix (offers) ou des avis, et le site
+                    // n'affiche aucun prix. La page est décrite comme une page web qui parle de ce vin.
+                    __html: serialiserJsonLd({
                         "@context": "https://schema.org",
-                        "@type": "Product",
-                        name: nomMillesime(w),
-                        description: w.description,
-                        disambiguatingDescription: gamme.subtitle || undefined,
-                        image: image(gamme),
-                        url: absolu(`${lienLangue(gammeHref(gamme), langue)}${w.millesime ? `#${w.millesime}` : ""}`),
-                        brand: { "@type": "Brand", name: SITE_NAME },
-                        manufacturer: { "@id": WINERY_ID },
-                        category: ui.categorieVin,
-                        countryOfOrigin: "FR",
-                    }))),
+                        "@type": "WebPage",
+                        url: absolu(lienLangue(gammeHref(gamme), langue)),
+                        name: gamme.name,
+                        inLanguage: CODE_LANGUE[langue],
+                        publisher: { "@id": WINERY_ID },
+                        about: gamme.millesimes.map((w) => ({
+                            "@type": "Thing",
+                            additionalType: "https://www.wikidata.org/wiki/Q282",
+                            name: nomMillesime(w),
+                            description: w.description,
+                            disambiguatingDescription: gamme.subtitle || undefined,
+                            image: image(gamme),
+                            url: absolu(`${lienLangue(gammeHref(gamme), langue)}${w.millesime ? `#${w.millesime}` : ""}`),
+                        })),
+                    }),
                 }}
             />
             <script

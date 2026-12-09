@@ -8,7 +8,6 @@ import { pagesDe } from "@/data/architecture";
 import { SEO } from "@/data/seo";
 import { SEO_EN } from "@/i18n/en/seo";
 import { ALTS_EN } from "@/i18n/en/divers";
-import { UI } from "@/i18n/ui";
 import { CODE_LANGUE, alternatives, lienLangue } from "@/lib/langue";
 import { langueCourante } from "@/lib/langueServeur";
 import { cuveeHref } from "@/lib/wineSlug";
@@ -16,7 +15,7 @@ import { getBlocs } from "@/sanity/lib/queries";
 import { getContenuSite } from "@/sanity/lib/contenu";
 import { stegaClean } from "next-sanity";
 import { getGammes } from "@/lib/wines";
-import { SITE_NAME, WINERY_ID, absolu, filAriane, partage } from "@/lib/site";
+import { SITE_NAME, absolu, filAriane, partage } from "@/lib/site";
 import { altPhoto } from "@/data/alts";
 import { pagesSansTexte } from "@/lib/pagesVides";
 
@@ -59,14 +58,13 @@ async function Cuvees() {
             "@type": "ListItem",
             position: index + 1,
             item: {
-                "@type": "Product",
+                // « Thing » et non « Product » : Google exige un prix ou des avis pour un produit, et le site n'en montre pas.
+                "@type": "Thing",
+                additionalType: "https://www.wikidata.org/wiki/Q282",
                 name: wine.name,
                 url: absolu(lienLangue(cuveeHref(wine), langue)),
                 description: String(wine.millesimes[0]?.description || "").split(/\n\s*\n/)[0],
                 image: absolu(wine.image || "/images/bouteilles/brouilly.jpg"),
-                brand: { "@type": "Brand", name: SITE_NAME },
-                manufacturer: { "@id": WINERY_ID },
-                category: UI[langue].categorieVin,
             },
         })),
     };
