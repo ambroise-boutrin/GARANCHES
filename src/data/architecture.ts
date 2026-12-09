@@ -793,7 +793,7 @@ export const HOME_PORTES = [
         image: "/images/garanches/vendanges-raisins.jpg",
         entrees: [
             { label: "Notre façon de faire", motsCles: "Terre • saisons • millésimes • temps", href: "/les-vins/notre-facon-de-faire" },
-            { label: "Les cuvées", motsCles: "Terroirs • assemblages • à table", href: "/les-vins/cuvees" },
+            { label: "Les cuvées", motsCles: "Terroirs • assemblages • millésimes", href: "/les-vins/cuvees" },
         ],
     },
     {

@@ -583,7 +583,7 @@ export const HOME_PORTES_EN: Record<string, { label: string; motsCles: string }[
     ],
     "les-vins": [
         { label: "Our approach", motsCles: "Soil • seasons • vintages • time" },
-        { label: "Our cuvées", motsCles: "Terroirs • blends • at the table" },
+        { label: "Our cuvées", motsCles: "Terroirs • blends • vintages" },
     ],
     "rencontrons-garanches": [
         { label: "Shared tables", motsCles: "Shared tables • wines • conversations" },

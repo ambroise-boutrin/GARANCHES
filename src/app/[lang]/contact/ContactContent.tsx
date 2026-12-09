@@ -50,6 +50,9 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
     const allerFormulaire = t("contact.aller-formulaire");
     const [subject, setSubject] = useState(sujet && SUJETS.includes(sujet) ? sujet : SUJETS[SUJETS.length - 1]);
     const [copie, setCopie] = useState(false);
+    // Nombre de personnes et date tapés : pour prévenir tout de suite (plus d'une vingtaine, dimanche).
+    const [nbPersonnes, setNbPersonnes] = useState(0);
+    const [dateChoisie, setDateChoisie] = useState("");
     const copierAdresse = async () => {
         try {
             await navigator.clipboard.writeText(EMAIL);
@@ -109,6 +112,13 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
     const isBooking = SUJETS.slice(0, 5).includes(subject);
     // Date et nombre de personnes : réservations, et professionnels (agences, groupes).
     const avecDate = isBooking || subject === "Partenariat Professionnel";
+    // Nombre de personnes : seulement pour les visites, repas et événements (sans objet pour un professionnel).
+    const avecPersonnes = isBooking;
+    // Expérience privée et événement : sur devis, on ne « réserve » pas encore (titre « Envoyez-nous un message »).
+    const surDevis = subject === "Expérience privée" || subject === "Événements";
+    const dimanche = dateChoisie !== "" && new Date(`${dateChoisie}T12:00:00`).getDay() === 0;
+    // Pas de date passée : demain au plus tôt (date locale du visiteur).
+    const demain = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
     const champ = "w-full bg-white border border-gray-100 p-4 rounded-md focus:outline-none focus:ring-2 focus:ring-wine-100 focus:border-wine-300 transition-all";
     const etiquette = "block text-sm text-gray-700 mb-2 font-bold ml-2";
     // Arrivée depuis le bouton « Demander des bouteilles » d'une cuvée.
@@ -193,7 +203,7 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
 
                 <FadeIn direction="left" delay={0.4} className="min-w-0">
                     <div id="formulaire" className="scroll-mt-36 bg-stone-50 p-6 md:p-10 border border-stone-200">
-                        <h2 className="text-2xl md:text-3xl font-serif text-wine-900 mb-8">{isBooking ? ui.reserver : vinDemande ? boutonVin : formulaire}</h2>
+                        <h2 className="text-2xl md:text-3xl font-serif text-wine-900 mb-8">{surDevis ? formulaire : isBooking ? ui.reserver : vinDemande ? boutonVin : formulaire}</h2>
 
                         {etat === "envoye" ? (
                             <div className="py-10 text-center" role="status">
@@ -245,14 +255,23 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <div>
                                         <label htmlFor="f-date" className={etiquette}>{ui.dateSouhaitee}</label>
-                                        <input id="f-date" type="date" name="date" className={`block min-w-0 ${champ}`} />
+                                        <input id="f-date" type="date" name="date" min={demain} onChange={(e) => {
+                                            setDateChoisie(e.target.value);
+                                            // Le dimanche (domaine fermé) ne peut pas être envoyé.
+                                            const estDimanche = e.target.value !== "" && new Date(`${e.target.value}T12:00:00`).getDay() === 0;
+                                            e.target.setCustomValidity(estDimanche ? ui.fermeDimanche : "");
+                                        }} className={`block min-w-0 ${champ}`} />
                                     </div>
-                                    <div>
-                                        <label htmlFor="f-personnes" className={etiquette}>{ui.personnes}</label>
-                                        <input id="f-personnes" type="number" name="personnes" min={1} inputMode="numeric" className={champ} />
-                                    </div>
+                                    {avecPersonnes && (
+                                        <div>
+                                            <label htmlFor="f-personnes" className={etiquette}>{ui.personnes}</label>
+                                            <input id="f-personnes" type="number" name="personnes" min={1} inputMode="numeric" onChange={(e) => setNbPersonnes(Number(e.target.value) || 0)} className={champ} />
+                                        </div>
+                                    )}
                                 </div>
                             )}
+                            {avecDate && dimanche && <p className="-mt-3 ml-2 text-sm text-red-900" role="status">{ui.fermeDimanche}</p>}
+                            {avecPersonnes && nbPersonnes > 20 && <p className="-mt-3 ml-2 text-sm text-red-900" role="status">{ui.auDela20}</p>}
 
                             <div>
                                 <label htmlFor="f-message" className={etiquette}>{ui.message}</label>

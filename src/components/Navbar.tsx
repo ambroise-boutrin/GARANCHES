@@ -42,9 +42,12 @@ export default function Navbar() {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
         };
+        // État juste dès l'arrivée : une page ouverte sur une ancre (/contact#formulaire) est déjà
+        // descendue avant que ce code tourne, la barre doit alors être tout de suite opaque.
+        handleScroll();
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [pathname]);
 
     // Fermer le menu mobile quand on change de page
     useEffect(() => {
