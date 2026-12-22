@@ -11,8 +11,8 @@ export const SEO: Record<string, { title: string; description: string }> = {
         description: "Les vignes de Garanches au pied du Mont Brouilly : granit bleu à rose, parcelles et vieilles vignes de près de 150 ans, à Odenas dans le Beaujolais.",
     },
     "le-lieu/histoire": {
-        title: "Jean Buy, Emmanuel et Émile Bender : l'histoire",
-        description: "Jean Buy, premier maire d'Odenas en 1790, Emmanuel Bender, reconstitution du Beaujolais après le phylloxéra, Émile Bender, loi Capus-Bender de 1927.",
+        title: "Emmanuel Bender, Émile Bender et Jean Buy",
+        description: "Emmanuel Bender (1840–1900), apôtre de la reconstitution du Beaujolais après le phylloxéra, Émile Bender et la loi Capus-Bender, Jean Buy, maire d'Odenas.",
     },
     "le-lieu/traces": {
         title: "Archives et plants anciens du domaine",
@@ -65,5 +65,19 @@ export const SEO: Record<string, { title: string; description: string }> = {
     "acheter": {
         title: "Commander nos vins de Brouilly",
         description: "Commandez les vins du domaine de Garanches par le formulaire ou par téléphone : expédition depuis notre cave à Odenas partout en France, ou retrait au domaine.",
+    },
+};
+
+// Pages des vins (Les cuvées › un vin) : titre Google complet et première phrase de la description.
+// Sans entrée ici, le titre et la description sont tirés du nom, du sous-titre et du texte du vin.
+// Les vins blancs nomment le cépage et le Mont Brouilly : on les cherche aussi en « vin blanc de Brouilly ».
+export const SEO_CUVEES: Record<string, { title: string; intro: string }> = {
+    "bourgogne-blanc": {
+        title: "Bourgogne blanc Chardonnay, Beaujolais | Domaine de Garanches",
+        intro: "Bourgogne blanc : vin blanc de Chardonnay du domaine de Garanches, à Odenas au pied du Mont Brouilly.",
+    },
+    "beaujolais-villages-blanc": {
+        title: "Beaujolais-Villages blanc, Chardonnay | Domaine de Garanches",
+        intro: "Beaujolais-Villages blanc : vin blanc de Chardonnay du domaine de Garanches, à Odenas au pied du Mont Brouilly.",
     },
 };

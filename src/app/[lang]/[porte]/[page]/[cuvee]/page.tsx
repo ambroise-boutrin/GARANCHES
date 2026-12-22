@@ -16,6 +16,8 @@ import { SITE_NAME, WINERY_ID, absolu, filAriane, partage } from "@/lib/site";
 import { CODE_LANGUE, alternatives, lienLangue } from "@/lib/langue";
 import { definirLangue } from "@/lib/langueServeur";
 import { UI } from "@/i18n/ui";
+import { SEO_CUVEES } from "@/data/seo";
+import { SEO_CUVEES_EN } from "@/i18n/en/seo";
 
 export const revalidate = 60;
 
@@ -35,9 +37,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const ui = UI[langue];
     const gamme = (await load(params))?.gamme;
     if (!gamme) return {};
-    const title = titreGoogle(gamme);
+    const seo = (langue === "en" ? SEO_CUVEES_EN : SEO_CUVEES)[gamme.slug];
+    const title = seo?.title ?? titreGoogle(gamme);
     const premier = String(gamme.millesimes[0]?.description || "").split(/\n\s*\n/)[0];
-    const description = resume(`${ui.gammeResume(gamme.name, annees(gamme))} ${premier}`);
+    const intro = seo ? `${seo.intro} ${ui.millesimesDe(annees(gamme))}` : ui.gammeResume(gamme.name, annees(gamme));
+    const description = resume(`${intro} ${premier}`);
     return {
         // Titre court pour Google (50 à 60 caractères) : quand le nom porte déjà « Garanches »
         // (Brouilly Lieu-dit Garanches), inutile d'ajouter « | Domaine de Garanches ».

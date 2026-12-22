@@ -211,6 +211,7 @@ Une rigueur transmise à travers le temps, qui continue d'inspirer notre travail
                 body: `Cette parcelle conserve la mémoire des travaux de recherche menés par Emmanuel Bender à la fin du XIXᵉ siècle pour lutter contre le phylloxéra et reconstruire le vignoble.
 
 Un témoignage vivant de l'histoire de Garanches.`,
+                cta: { label: "Découvrir Emmanuel Bender", href: "/le-lieu/histoire#emmanuel-bender" },
             },
             {
                 id: "diplome-bruxelles",
@@ -218,6 +219,7 @@ Un témoignage vivant de l'histoire de Garanches.`,
                 body: `Décerné à Émile Bender, à Odenas, lors de l'Exposition universelle de Bruxelles de 1910.`,
                 image: "/images/garanches/diplome-encadre.jpg", document: true, agrandir: true,
                 alt: "Diplôme d'honneur de l'Exposition universelle de Bruxelles 1910, décerné à Émile Bender, à Odenas",
+                cta: { label: "Découvrir Émile Bender", href: "/le-lieu/histoire#emile-bender" },
             },
             { id: "documents", title: "Médaille de bronze, Mâcon 1988", body: `Le 21 mai 1988, au 34ᵉ Concours des grands vins de France à Mâcon, le Brouilly de Garanches reçoit une médaille de bronze.`, image: "/images/garanches/concours-macon-1968.jpg", alt: "Diplôme du concours des grands vins de France, Mâcon 1988, médaille de bronze pour le Brouilly", document: true, agrandir: true },
         ],

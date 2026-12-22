@@ -79,23 +79,69 @@ async function Cuvees() {
 
 // Personnes présentées sur la page (blocs dont le titre est un nom, comme Jean Buy sur L'histoire) :
 // données pour Google et les assistants IA, avec leur portrait quand il y en a un.
-function personnes(page: { path: string; blocs: { title?: string; body?: string; image?: string; nom?: boolean }[] }, langue: "fr" | "en") {
+// Chaque personne a sa propre adresse (ancre du bloc, par exemple /le-lieu/histoire#emmanuel-bender).
+function personnes(page: { path: string; blocs: { id?: string; title?: string; body?: string; image?: string; nom?: boolean }[] }, langue: "fr" | "en") {
+    const adressePage = absolu(lienLangue(`/${page.path}`, langue));
     return page.blocs
         .filter((b) => b.nom && b.title)
         .map((b) => {
             const dates = b.title!.match(/\((\d{4})\s*[–-]\s*(\d{4})\)/);
+            // Le sous-titre en gras (« L'apôtre de la reconstitution ») devient une phrase à part.
             const paragraphes = String(b.body || "").split(/\n\s*\n/).map((t) => t.replace(/\*\*/g, "").trim()).filter(Boolean);
+            const [accroche, ...suite] = paragraphes;
+            const description = [accroche && !/[.!?»]$/.test(accroche) ? `${accroche}.` : accroche, ...suite.slice(0, 2)].filter(Boolean).join(" ");
+            const url = b.id ? `${adressePage}#${b.id}` : adressePage;
             return {
                 "@context": "https://schema.org",
                 "@type": "Person",
+                ...(b.id && { "@id": url }),
                 name: b.title!.replace(/\s*\(.*\)\s*$/, ""),
+                url,
                 ...(dates && { birthDate: dates[1], deathDate: dates[2] }),
-                description: paragraphes.slice(0, 2).join(" "),
+                description,
+                ...(b.id && PERSONNES[b.id]?.[langue]),
+                ...(b.id && PERSONNES[b.id]?.commun),
                 ...(b.image && { image: absolu(b.image) }),
-                subjectOf: { "@type": "WebPage", url: absolu(lienLangue(`/${page.path}`, langue)), inLanguage: CODE_LANGUE[langue] },
+                mainEntityOfPage: { "@type": "WebPage", "@id": url },
+                subjectOf: { "@type": "WebPage", url: adressePage, inLanguage: CODE_LANGUE[langue] },
             };
         });
 }
+
+// Faits vérifiables ajoutés aux personnes de L'histoire (textes du domaine, Sénat, Assemblée nationale, Wikipédia).
+const ODENAS = { "@type": "Place", name: "Odenas", address: { "@type": "PostalAddress", addressLocality: "Odenas", postalCode: "69460", addressCountry: "FR" } };
+const PERSONNES: Record<string, { commun?: Record<string, unknown>; fr: Record<string, unknown>; en: Record<string, unknown> }> = {
+    "jean-buy": {
+        commun: { homeLocation: ODENAS },
+        fr: { jobTitle: "Premier maire d'Odenas (1790)" },
+        en: { jobTitle: "First mayor of Odenas (1790)" },
+    },
+    "emmanuel-bender": {
+        commun: { homeLocation: ODENAS, knows: { "@type": "Person", name: "Victor Pulliat" } },
+        fr: {
+            jobTitle: "Juge de paix à Lyon",
+            memberOf: { "@type": "Organization", name: "Société régionale de viticulture de Lyon" },
+            knowsAbout: ["Viticulture", "Phylloxéra", "Reconstitution du vignoble du Beaujolais"],
+        },
+        en: {
+            jobTitle: "Justice of the peace in Lyon",
+            memberOf: { "@type": "Organization", name: "Société régionale de viticulture de Lyon" },
+            knowsAbout: ["Viticulture", "Phylloxera", "Replanting of the Beaujolais vineyards"],
+        },
+    },
+    "emile-bender": {
+        commun: {
+            homeLocation: ODENAS,
+            sameAs: [
+                "https://fr.wikipedia.org/wiki/%C3%89mile_Bender",
+                "https://en.wikipedia.org/wiki/%C3%89mile_Bender",
+                "https://www.senat.fr/senateur-3eme-republique/bender_emile1125r3.html",
+            ],
+        },
+        fr: { jobTitle: "Député puis sénateur du Rhône", knowsAbout: ["Appellations d'origine", "Loi Capus-Bender (1927)"] },
+        en: { jobTitle: "Member of parliament then senator for the Rhône", knowsAbout: ["Appellations of origin", "Capus-Bender law (1927)"] },
+    },
+};
 
 // Contenu propre à certaines pages, affiché après leurs blocs de texte.
 const EXTRAS: Record<string, () => JSX.Element | Promise<JSX.Element>> = {

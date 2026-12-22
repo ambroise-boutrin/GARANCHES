@@ -9,8 +9,8 @@ export const SEO_EN: Record<string, { title: string; description: string }> = {
         description: "The Garanches vineyard at the foot of Mont Brouilly: blue to pink granite, plots and old vines nearly 150 years old, in Odenas, Beaujolais.",
     },
     "le-lieu/histoire": {
-        title: "Jean Buy, Emmanuel and Émile Bender: history",
-        description: "Jean Buy, first mayor of Odenas in 1790; Emmanuel Bender, who replanted the Beaujolais after phylloxera; Émile Bender and the 1927 Capus-Bender law.",
+        title: "Emmanuel Bender, Émile Bender and Jean Buy",
+        description: "Emmanuel Bender (1840–1900), who led the replanting of the Beaujolais after phylloxera; Émile Bender and the Capus-Bender law; Jean Buy, mayor of Odenas.",
     },
     "le-lieu/traces": {
         title: "Archives and old vines of the estate",
@@ -85,4 +85,16 @@ export const SEO_AUTRES_EN = {
         partageAlt: "The estate gate, marked Garanches",
     },
     introuvable: "Page not found",
+};
+
+// Wine pages: full Google title and first sentence of the description (see src/data/seo.ts).
+export const SEO_CUVEES_EN: Record<string, { title: string; intro: string }> = {
+    "bourgogne-blanc": {
+        title: "Bourgogne blanc Chardonnay, Beaujolais | Domaine de Garanches",
+        intro: "Bourgogne blanc: a Chardonnay white wine from Domaine de Garanches, in Odenas at the foot of Mont Brouilly.",
+    },
+    "beaujolais-villages-blanc": {
+        title: "Beaujolais-Villages white, Chardonnay | Domaine de Garanches",
+        intro: "Beaujolais-Villages blanc: a Chardonnay white wine from Domaine de Garanches, in Odenas at the foot of Mont Brouilly.",
+    },
 };
