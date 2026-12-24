@@ -22,9 +22,9 @@ import { SEO_CUVEES_EN } from "@/i18n/en/seo";
 export const revalidate = 60;
 
 // Une page par vin, sous Les Vins › Les cuvées : une bouteille, puis chaque millésime décliné.
-type Props = { params: { lang: string; porte: string; page: string; cuvee: string } };
+type Props = { params: Promise<{ lang: string; porte: string; page: string; cuvee: string }> };
 
-async function load({ porte, page, cuvee }: Props["params"]) {
+async function load({ porte, page, cuvee }: Awaited<Props["params"]>) {
     if (porte !== "les-vins" || page !== "cuvees") return null;
     return getGamme(cuvee);
 }
@@ -32,7 +32,8 @@ async function load({ porte, page, cuvee }: Props["params"]) {
 const gammeHref = (g: Gamme) => `/les-vins/cuvees/${g.slug}`;
 const annees = (g: Gamme) => g.millesimes.map((w) => w.millesime).filter(Boolean).join(", ");
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const ui = UI[langue];
     const gamme = (await load(params))?.gamme;
@@ -86,7 +87,8 @@ function image(g: { image?: string }): string {
 const CEPAGES = ["gamay", "chardonnay", "pinot noir", "aligoté"];
 const estCepage = (tag: string) => CEPAGES.includes(stegaClean(tag).trim().toLowerCase());
 
-export default async function CuveePage({ params }: Props) {
+export default async function CuveePage(props: Props) {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const ui = UI[langue];
     const data = await load(params);

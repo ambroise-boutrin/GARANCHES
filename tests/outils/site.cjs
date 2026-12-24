@@ -16,7 +16,7 @@ const env = {
     NEXT_PUBLIC_SANITY_PROJECT_ID: "faux1234",
     NEXT_PUBLIC_SANITY_DATASET: "production",
     NEXT_PUBLIC_WEB3FORMS_KEY: "cle-de-test",
-    SANITY_API_READ_TOKEN: "",
+    SANITY_API_READ_TOKEN: "jeton-de-test",
     SANITY_API_WRITE_TOKEN: "",
     NEXT_TELEMETRY_DISABLED: "1",
     NODE_OPTIONS: `--require ${JSON.stringify(join(__dirname, "faux-sanity.cjs"))}`,

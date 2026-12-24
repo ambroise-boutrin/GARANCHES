@@ -41,11 +41,12 @@ export function generateStaticParams() {
   return LANGUES.map((lang) => ({ lang }));
 }
 
-type Props = { children: React.ReactNode; params: { lang: string } };
+type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
 
 // --- CONFIGURATION SEO ---
 // L'adresse du site vient de src/lib/site.ts (domaine de production Vercel).
-export function generateMetadata({ params }: Omit<Props, "children">): Metadata {
+export async function generateMetadata(props: Omit<Props, "children">): Promise<Metadata> {
+  const params = await props.params;
   const en = definirLangue(params.lang) === "en";
   return {
   metadataBase: new URL(SITE_URL),
@@ -150,11 +151,13 @@ const jsonLd = (langue: Langue) => ({
   ],
 });
 
-export default async function RootLayout({ children, params }: Readonly<Props>) {
+export default async function RootLayout(props: Readonly<Props>) {
+  const { children } = props;
+  const params = await props.params;
   // Seulement /… (français, servi en interne par /fr/…) et /en/… : toute autre langue n'existe pas.
   if (!estLangue(params.lang)) notFound();
   const langue = definirLangue(params.lang);
-  const apercu = draftMode().isEnabled;
+  const apercu = (await draftMode()).isEnabled;
   // Textes, photos, noms des pages et numéros modifiés dans le studio, partagés avec les menus et le pied de page.
   const contenu = await getContenuSite();
   return (

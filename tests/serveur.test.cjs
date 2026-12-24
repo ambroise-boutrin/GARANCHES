@@ -22,3 +22,17 @@ test("entrer dans l'aperçu : impossible sans le secret du studio", async () => 
     assert.ok(r.status >= 400, String(r.status));
     assert.equal(r.headers.get("set-cookie"), null);
 });
+
+// Le mode visuel du studio, côté site : on se donne le cookie d'aperçu de la construction de test.
+test("aperçu du studio : brouillons visibles et contenus cliquables, seulement dans l'aperçu", async () => {
+    const { preview } = require("../.next/prerender-manifest.json");
+    const lire = async (chemin, cookie) => (await brut(chemin, { headers: { "accept-language": "fr", ...(cookie && { cookie }) } })).text();
+    const cookie = `__prerender_bypass=${preview.previewModeId}`;
+    const [public_, apercu] = [await lire("/"), await lire("/", cookie)];
+    assert.match(public_, /Phrase venue du studio/);
+    assert.doesNotMatch(public_, /Phrase en brouillon|data-sanity="/);
+    assert.match(apercu, /Phrase en brouillon/);
+    assert.match(apercu, /data-sanity="[^"]*wine-brouilly/);
+    // Le passage par l'aperçu ne change pas ce que voient les visiteurs.
+    assert.doesNotMatch(await lire("/"), /Phrase en brouillon|data-sanity="/);
+});

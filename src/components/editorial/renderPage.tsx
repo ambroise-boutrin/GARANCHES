@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { serialiserJsonLd } from '@/lib/jsonLd';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

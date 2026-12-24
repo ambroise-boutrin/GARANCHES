@@ -16,9 +16,10 @@ import PageCards from "@/components/editorial/PageCards";
 
 export const revalidate = 60;
 
-type Props = { params: { lang: string; slug: string } };
+type Props = { params: Promise<{ lang: string; slug: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const carnet = await getCarnet(params.slug);
     if (!carnet) return {};
@@ -55,7 +56,8 @@ const components: PortableTextComponents = {
     },
 };
 
-export default async function CarnetPage({ params }: Props) {
+export default async function CarnetPage(props: Props) {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const ui = UI[langue];
     const [carnet, tous] = await Promise.all([getCarnet(params.slug), getCarnets()]);

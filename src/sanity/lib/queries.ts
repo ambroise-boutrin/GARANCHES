@@ -1,5 +1,5 @@
 import { stegaClean } from 'next-sanity';
-import { cliquable, sanityFetch } from './fetch';
+import { preparerCliquable, sanityFetch } from './fetch';
 
 // Photo Sanity : la référence, le point d'intérêt choisi dans le studio et un aperçu flou.
 const PHOTO = `{ ..., "lqip": asset->metadata.lqip }`;
@@ -32,6 +32,7 @@ export async function getWines() {
     vinificationEn
   }`);
     // Les adresses et liens ne doivent pas porter les marques invisibles de l'aperçu.
+    const cliquable = await preparerCliquable();
     return wines.map((w) => ({
         ...w,
         id: stegaClean(w.id),
@@ -76,6 +77,7 @@ export async function getBlocs(langue: 'fr' | 'en' = 'fr'): Promise<Record<strin
             ? `"titre": titreEn, "texte": texteEn, "bouton": boutonEn, "pratique": pratiqueEn`
             : `titre, texte, bouton, pratique`;
         const blocs = await sanityFetch<any[]>(`*[_type == "bloc" && defined(cle)]{ _id, cle, ${champs}, "image": image${PHOTO} }`);
+        const cliquable = await preparerCliquable();
         return Object.fromEntries(blocs.map((b) => [stegaClean(b.cle), { ...b, cliquerImage: cliquable(b._id, 'bloc', 'image') }]));
     } catch (error) {
         console.error('Sanity: blocs indisponibles', error);

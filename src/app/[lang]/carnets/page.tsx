@@ -16,12 +16,13 @@ import { definirLangue } from "@/lib/langueServeur";
 import { UI } from "@/i18n/ui";
 import { ALTS_EN } from "@/i18n/en/divers";
 
-type Props = { params: { lang: string } };
+type Props = { params: Promise<{ lang: string }> };
 
 // Page rafraîchie toutes les minutes (le filtre par thème se fait dans le navigateur, sans recharger).
 export const revalidate = 60;
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const CARNETS_CARD = carnetsCarteDe(langue);
     // Tant qu'aucun carnet n'est publié, la page est presque vide : Google ne la montre pas encore.
@@ -35,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-export default async function CarnetsPage({ params }: Props) {
+export default async function CarnetsPage(props: Props) {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const ui = UI[langue];
     const CARNETS_CARD = carnetsCarteDe(langue);

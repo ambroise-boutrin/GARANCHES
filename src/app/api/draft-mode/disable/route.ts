@@ -13,7 +13,7 @@ function pageDuSite(retour: string, base: string): URL {
 }
 
 // Quitte l'aperçu des brouillons et revient sur la page en cours.
-export function GET(request: NextRequest) {
-    draftMode().disable();
+export async function GET(request: NextRequest) {
+    (await draftMode()).disable();
     return NextResponse.redirect(pageDuSite(request.nextUrl.searchParams.get("retour") || "/", request.url));
 }

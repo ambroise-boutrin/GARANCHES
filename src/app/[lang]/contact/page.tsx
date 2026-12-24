@@ -10,10 +10,11 @@ import { definirLangue } from "@/lib/langueServeur";
 import { SEO_AUTRES_EN } from "@/i18n/en/seo";
 import { FAQS_EN } from "@/i18n/en/divers";
 
-type Props = { params: { lang: string }; searchParams: { sujet?: string; vin?: string } };
+type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ sujet?: string; vin?: string }> };
 
 // Titre et description pour Google : studio (Pages › Contact › Google), sinon ceux-ci.
-export async function generateMetadata({ params }: Omit<Props, "searchParams">): Promise<Metadata> {
+export async function generateMetadata(props: Omit<Props, "searchParams">): Promise<Metadata> {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const en = langue === "en";
     const infos = (await getContenuSite()).pages.contact;
@@ -31,7 +32,9 @@ export async function generateMetadata({ params }: Omit<Props, "searchParams">):
     };
 }
 
-export default async function ContactPage({ params, searchParams }: Props) {
+export default async function ContactPage(props: Props) {
+    const params = await props.params;
+    const searchParams = await props.searchParams;
     const langue = definirLangue(params.lang);
     const faq = (await getContenuSite()).faq ?? (langue === "en" ? FAQS_EN : FAQS).map((f) => ({ question: f.question, reponse: f.answer }));
     const jsonLd = [

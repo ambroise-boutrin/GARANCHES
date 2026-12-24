@@ -6,7 +6,7 @@ import { definirLangue } from "@/lib/langueServeur";
 
 export const revalidate = 60;
 
-type Props = { params: { lang: string; porte: string; page: string } };
+type Props = { params: Promise<{ lang: string; porte: string; page: string }> };
 
 export function generateStaticParams() {
     return Object.keys(PAGES)
@@ -17,12 +17,14 @@ export function generateStaticParams() {
         });
 }
 
-export function generateMetadata({ params }: Props) {
+export async function generateMetadata(props: Props) {
+    const params = await props.params;
     definirLangue(params.lang);
     return pageMetadata(`${params.porte}/${params.page}`);
 }
 
-export default function SousPage({ params }: Props) {
+export default async function SousPage(props: Props) {
+    const params = await props.params;
     definirLangue(params.lang);
     return renderPage(`${params.porte}/${params.page}`);
 }

@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { stegaClean } from 'next-sanity';
-import { cliquable, sanityFetch } from './fetch';
+import { preparerCliquable, sanityFetch } from './fetch';
 import { photoSanity } from './photo';
 import { langueCourante } from '@/lib/langueServeur';
 
@@ -32,6 +32,7 @@ const contenuDansLaLangue = cache(async (langue: 'fr' | 'en'): Promise<ContenuSi
             "faq": *[_type == "faq"][0].questions[]{ ${champ('question')}, ${champ('reponse')} }
         }`);
 
+        const cliquable = await preparerCliquable();
         const textes: ContenuSite['textes'] = {};
         const photos: ContenuSite['photos'] = {};
         for (const zone of r.zones ?? []) {
@@ -72,6 +73,7 @@ export async function getEquipe(): Promise<{ nom: string; role?: string; photo?:
         const doc = await sanityFetch<any>(`*[_type == "equipe"][0]{ _id, membres[]{ _key, nom, ${en ? '"role": roleEn' : 'role'}, "photo": photo${PHOTO} } }`);
         const membres = (doc?.membres ?? []).filter((m: any) => m?.nom);
         if (!membres.length) return null;
+        const cliquable = await preparerCliquable();
         return membres.map((m: any) => ({
             nom: m.nom,
             ...(typeof m.role === 'string' && stegaClean(m.role).trim() && { role: m.role }),

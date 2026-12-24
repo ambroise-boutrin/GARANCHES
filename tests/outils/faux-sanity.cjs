@@ -23,14 +23,15 @@ const CARNETS = [
     { titre: "Premier carnet", slug: "premier-carnet", numero: 1, date: "2026-12-01", theme: "Le lieu", extrait: "Premier extrait.", contenu: [] },
 ];
 
-function reponse(requete, params) {
+function reponse(requete, params, brouillons) {
     if (requete.includes('"zones":')) {
         const francais = !requete.includes("texteEn");
-        return { zones: francais ? [{ _id: "zone-accueil", entrees: [{ _key: "a", cle: "accueil.phrase", texte: "Phrase venue du studio." }] }] : [], pages: [], telephones: null, faq: null };
+        return { zones: francais ? [{ _id: "zone-accueil", entrees: [{ _key: "a", cle: "accueil.phrase", texte: brouillons ? "Phrase en brouillon." : "Phrase venue du studio." }] }] : [], pages: [], telephones: null, faq: null };
     }
     if (requete.includes('_type == "wine"')) return VINS;
     if (requete.includes('_type == "carnet"')) return requete.includes("$slug") ? CARNETS.find((c) => c.slug === params.slug) ?? null : CARNETS;
     if (requete.includes('_type == "bloc"') || requete.includes('_type == "pageContent"')) return [];
+    if (requete.includes('"private":')) return { private: null, public: null }; // secret du mode visuel : aucun n'est valable ici
     return null;
 }
 
@@ -49,5 +50,5 @@ globalThis.fetch = async function fauxFetch(entree, options) {
         requete = corps.query || "";
         Object.assign(params, corps.params);
     }
-    return Response.json({ ms: 1, query: requete, result: reponse(requete, params) });
+    return Response.json({ ms: 1, query: requete, result: reponse(requete, params, /drafts/i.test(url.searchParams.get("perspective") || "")) });
 };

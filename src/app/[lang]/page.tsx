@@ -10,10 +10,11 @@ import { SEO_AUTRES_EN } from "@/i18n/en/seo";
 
 export const revalidate = 60;
 
-type Props = { params: { lang: string } };
+type Props = { params: Promise<{ lang: string }> };
 
 // Titre et description pour Google : studio (Pages › Accueil › Google), sinon ceux du site.
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const langue = definirLangue(params.lang);
   const infos = (await getContenuSite()).pages.accueil;
   const titre = stegaClean(infos?.seoTitre);
@@ -27,7 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Home({ params }: Props) {
+export default async function Home(props: Props) {
+  const params = await props.params;
   definirLangue(params.lang);
   // Un vin par carte (tous ses millésimes sont sur sa fiche)
   const products = await getGammes();

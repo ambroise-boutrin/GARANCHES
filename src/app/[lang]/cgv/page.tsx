@@ -6,9 +6,10 @@ import { CgvEn } from "@/i18n/en/legal";
 import PageLegale from "@/components/PageLegale";
 import { getPageLegale } from "@/sanity/lib/contenu";
 
-type Props = { params: { lang: string } };
+type Props = { params: Promise<{ lang: string }> };
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     const en = langue === "en";
     return {
@@ -21,7 +22,8 @@ export function generateMetadata({ params }: Props): Metadata {
 
 export const revalidate = 60;
 
-export default async function CGVPage({ params }: Props) {
+export default async function CGVPage(props: Props) {
+    const params = await props.params;
     const langue = definirLangue(params.lang);
     // Texte du studio s'il a été importé ou saisi, sinon celui-ci.
     const doc = await getPageLegale("cgv");
