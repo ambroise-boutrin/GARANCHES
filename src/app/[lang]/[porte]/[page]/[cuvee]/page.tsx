@@ -8,7 +8,7 @@ import { stegaClean } from "@sanity/client/stega";
 import FadeIn from "@/components/FadeIn";
 import ChoixMillesime from "@/components/ChoixMillesime";
 import PageCards from "@/components/editorial/PageCards";
-import { getGamme, type Gamme } from "@/lib/wines";
+import { getGamme, getGammes, type Gamme } from "@/lib/wines";
 import { nomMillesime, separeLieuDit } from "@/lib/wineSlug";
 import { getContenuSite } from "@/sanity/lib/contenu";
 import { photoDe, texteDe } from "@/lib/contenu";
@@ -27,6 +27,11 @@ type Props = { params: Promise<{ lang: string; porte: string; page: string; cuve
 async function load({ porte, page, cuvee }: Awaited<Props["params"]>) {
     if (porte !== "les-vins" || page !== "cuvees") return null;
     return getGamme(cuvee);
+}
+
+// Fiches préparées à l'avance ; un vin ajouté ensuite dans le studio l'est à sa première visite.
+export async function generateStaticParams() {
+    return (await getGammes("fr")).map((g) => ({ porte: "les-vins", page: "cuvees", cuvee: g.slug }));
 }
 
 const gammeHref = (g: Gamme) => `/les-vins/cuvees/${g.slug}`;

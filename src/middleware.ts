@@ -28,6 +28,15 @@ function prefereFrancais(entete: string | null): boolean {
     return langues[0].code.startsWith("fr");
 }
 
+// Contact ouvert avec un sujet ou un vin : version du formulaire déjà remplie (src/app/[lang]/contact/demande),
+// à la même adresse pour le visiteur. Sans rien de plus, /contact est une page préparée à l'avance.
+function pageInterne(chemin: string, questions: URLSearchParams): string {
+    if (/^\/(fr|en)\/contact$/.test(chemin) && (questions.has("sujet") || questions.has("vin"))) return `${chemin}/demande`;
+    // Cette version n'a pas d'adresse publique : page introuvable, comme toute adresse inconnue.
+    if (/^\/(fr|en)\/contact\/demande$/.test(chemin)) return `${chemin}/introuvable`;
+    return chemin;
+}
+
 export function middleware(requete: NextRequest) {
     const url = requete.nextUrl;
     const chemin = url.pathname;
@@ -40,7 +49,11 @@ export function middleware(requete: NextRequest) {
     }
 
     // Pages anglaises : servies telles quelles.
-    if (chemin === "/en" || chemin.startsWith("/en/")) return NextResponse.next();
+    if (chemin === "/en" || chemin.startsWith("/en/")) {
+        const interne = url.clone();
+        interne.pathname = pageInterne(chemin, url.searchParams);
+        return interne.pathname === chemin ? NextResponse.next() : NextResponse.rewrite(interne);
+    }
 
     const choix = requete.cookies.get(COOKIE_LANGUE)?.value;
     const robot = ROBOT.test(requete.headers.get("user-agent") || "");
@@ -54,7 +67,7 @@ export function middleware(requete: NextRequest) {
     }
 
     const interne = url.clone();
-    interne.pathname = `/fr${chemin === "/" ? "" : chemin}`;
+    interne.pathname = pageInterne(`/fr${chemin === "/" ? "" : chemin}`, url.searchParams);
     return NextResponse.rewrite(interne);
 }
 

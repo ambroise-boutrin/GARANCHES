@@ -36,3 +36,22 @@ test("aperçu du studio : brouillons visibles et contenus cliquables, seulement 
     // Le passage par l'aperçu ne change pas ce que voient les visiteurs.
     assert.doesNotMatch(await lire("/"), /Phrase en brouillon|data-sanity="/);
 });
+
+test("vitesse : contact, vins et carnets sont préparés à l'avance", async () => {
+    for (const chemin of ["/contact", "/en/contact", "/les-vins/cuvees/brouilly", "/carnets/carnet-de-test", "/en/carnets/carnet-de-test"]) {
+        const r = await brut(chemin, { headers: { "accept-language": "fr" } });
+        assert.equal(r.status, 200, chemin);
+        assert.match(r.headers.get("x-nextjs-cache") || "aucune copie", /HIT|STALE/, chemin);
+    }
+});
+
+test("contact : un lien avec un sujet arrive déjà rempli, en français et en anglais", async () => {
+    for (const debut of ["", "/en"]) {
+        const page = await (await brut(`${debut}/contact?sujet=Commande+%26+Exp%C3%A9dition&vin=Brouilly+2024`, { headers: { "accept-language": "fr" } })).text();
+        assert.match(page, /<option value="Commande &amp; Expédition" selected=""/);
+        assert.match(page, /<textarea[^>]*>[^<]*Brouilly 2024/);
+        // La version préparée pour ces liens n'a pas d'adresse à elle.
+        const r = await brut(`${debut}/contact/demande`, { headers: { "accept-language": "fr" } });
+        assert.equal(r.status, 404);
+    }
+});

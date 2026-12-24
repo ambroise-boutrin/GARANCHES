@@ -18,6 +18,11 @@ export const revalidate = 60;
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
+// Carnets préparés à l'avance ; un carnet publié ensuite l'est à sa première visite.
+export async function generateStaticParams() {
+    return (await getCarnets()).map((c: any) => ({ slug: c.slug }));
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
     const params = await props.params;
     const langue = definirLangue(params.lang);
