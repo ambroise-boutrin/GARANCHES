@@ -13,6 +13,9 @@ const nextConfig = {
     reactStrictMode: true,
     // Ne pas annoncer aux visiteurs (et aux robots malveillants) la technologie du site.
     poweredByHeader: false,
+    // Titre et adresse officielle toujours en tête de page, pour tous les robots (Google compris) :
+    // sans ce réglage, Next.js 15 les envoie plus tard sur les pages préparées à la demande.
+    htmlLimitedBots: /.*/,
     // Photos et vidéos gardées 7 jours par le navigateur (sur Vercel, les photos optimisées reprennent cet en-tête).
     async headers() {
         return [

@@ -7,7 +7,8 @@ import { useLangue, useTexte } from "@/components/Contenu";
 import { PANNE } from "@/i18n/panne";
 
 // Page de secours quand une page tombe en panne : le menu et le pied de page restent en place.
-export default function Panne({ error, reset }: { error: Error; reset: () => void }) {
+// « Réessayer » recharge la page : une panne venue du serveur ne se répare pas sans la redemander.
+export default function Panne({ error }: { error: Error }) {
     const mots = PANNE[useLangue()];
     const email = stegaClean(useTexte("contact.email")).trim();
     useEffect(() => { console.error(error); }, [error]);
@@ -18,7 +19,7 @@ export default function Panne({ error, reset }: { error: Error; reset: () => voi
                 <p className="text-lg text-stone-800 leading-relaxed mb-8 max-w-md">{mots.texte}</p>
                 <Telephones className="w-fit text-lg text-stone-900 mb-2" />
                 <a href={`mailto:${email}`} className="inline-block py-2 mb-8 text-lg text-red-900 underline underline-offset-4 decoration-1">{email}</a>
-                <button type="button" onClick={reset} className="block w-full sm:w-auto text-center px-8 py-4 bg-stone-900 text-white text-base hover:bg-stone-700 transition-colors">
+                <button type="button" onClick={() => window.location.reload()} className="block w-full sm:w-auto text-center px-8 py-4 bg-stone-900 text-white text-base hover:bg-stone-700 transition-colors">
                     {mots.reessayer}
                 </button>
             </div>

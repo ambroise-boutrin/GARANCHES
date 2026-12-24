@@ -98,3 +98,12 @@ test("protections du navigateur : présentes sur les pages, le studio et les ima
         assert.equal(headers.get("x-powered-by"), null, chemin);
     }
 });
+
+test("Google : titre et adresse officielle en tête de page, même sur les pages préparées à la demande", async () => {
+    for (const chemin of ["/contact?sujet=Commande+%26+Exp%C3%A9dition&vin=Brouilly+2024", "/en/contact?vin=Brouilly+2024", "/contact", "/les-vins/cuvees/brouilly"]) {
+        const page = await (await brut(chemin, { headers: { "accept-language": "fr", "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" } })).text();
+        const tete = page.slice(0, page.indexOf("</head>"));
+        assert.match(tete, /<title>[^<]+<\/title>/, chemin);
+        assert.match(tete, /<link rel="canonical"/, chemin);
+    }
+});

@@ -3,8 +3,9 @@
 const { test, after } = require("node:test");
 const assert = require("node:assert/strict");
 const { BASE, sanity } = require("./outils/site.cjs");
+const { visiteur, fermerNavigateur } = require("./outils/navigateur.cjs");
 
-after(() => sanity("ok"));
+after(() => { sanity("ok"); return fermerNavigateur(); });
 
 const lire = async (chemin, entetes) => {
     const r = await fetch(BASE + chemin, { headers: { "accept-language": "fr", ...entetes } });
@@ -47,4 +48,16 @@ test("panne de Sanity : un carnet jamais ouvert n'est pas déclaré introuvable 
     assert.notEqual((await lire("/carnets/jamais-ouvert")).statut, 404);
     sanity("ok");
     assert.equal((await lire("/carnets/jamais-ouvert-non-plus")).statut, 404);
+});
+
+test("panne de Sanity : « Réessayer » redemande la page, qui s'affiche une fois la panne finie", async () => {
+    const v = await visiteur();
+    sanity("panne");
+    await v.page.goto("/carnets/ouvert-pendant-la-panne");
+    await v.page.getByRole("heading", { name: "Un problème est survenu" }).waitFor();
+    sanity("ok");
+    await v.page.getByRole("button", { name: "Réessayer" }).click();
+    // Ce carnet n'existe pas : la vraie réponse du site est la page introuvable.
+    await v.page.getByRole("heading", { name: /introuvable/i }).waitFor({ timeout: 5000 });
+    await v.fermer();
 });
