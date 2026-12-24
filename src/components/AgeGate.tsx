@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "@/components/Lien";
 import { usePathname } from "next/navigation";
@@ -130,10 +129,9 @@ export default function AgeGate() {
     );
 
     return (
-        <AnimatePresence>
+        <>
             {isVisible && !PAGES_LIBRES.includes(pathname) && (
-                <motion.div
-
+                <div
                     data-age-gate
                     className="fixed inset-0 z-[2000] flex items-center justify-center bg-[#1c1917] px-6 overflow-y-auto"
                     role="dialog"
@@ -145,8 +143,7 @@ export default function AgeGate() {
                             <Image src="/images/logo-maison.png" alt={ui.logo} fill sizes="152px" className="object-contain opacity-80" priority unoptimized />
                         </div>
 
-                        <motion.div
-                        >
+                        <div>
                             <div id="age-gate-title" className="text-3xl font-serif text-white mb-2 uppercase tracking-[0.04em]">{ui.bienvenue}</div>
                             <div className="w-16 h-px bg-white/60 mx-auto mb-6"></div>
 
@@ -201,10 +198,10 @@ export default function AgeGate() {
                                     </a>
                                 </form>
                             )}
-                        </motion.div>
+                        </div>
                     </div>
-                </motion.div>
+                </div>
             )}
-        </AnimatePresence>
+        </>
     );
 }
