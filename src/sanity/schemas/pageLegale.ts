@@ -10,6 +10,24 @@ export const PAGES_LEGALES = [
 const adresseValable = (Rule: any) =>
     Rule.custom((adresse?: string) => !adresse || Boolean(lienSur(adresse)) || 'Commencez par https://, mailto:, tel:, / ou #');
 
+// Mise en forme possible, la même en français et en anglais.
+const TEXTE = [
+    {
+        type: 'block',
+        styles: [
+            { title: 'Paragraphe', value: 'normal' },
+            { title: 'Intertitre', value: 'h3' },
+        ],
+        lists: [{ title: 'Liste à puces', value: 'bullet' }],
+        marks: {
+            decorators: [{ title: 'Gras', value: 'strong' }],
+            annotations: [
+                { name: 'link', type: 'object', title: 'Lien', fields: [{ name: 'href', type: 'string', title: 'Adresse', validation: adresseValable }] },
+            ],
+        },
+    },
+];
+
 export default {
     name: 'pageLegale',
     title: 'Page légale',
@@ -22,22 +40,7 @@ export default {
             title: 'Texte',
             description: 'Choisissez « Intertitre » dans le menu des styles pour un sous-titre.',
             type: 'array',
-            of: [
-                {
-                    type: 'block',
-                    styles: [
-                        { title: 'Paragraphe', value: 'normal' },
-                        { title: 'Intertitre', value: 'h3' },
-                    ],
-                    lists: [{ title: 'Liste à puces', value: 'bullet' }],
-                    marks: {
-                        decorators: [{ title: 'Gras', value: 'strong' }],
-                        annotations: [
-                            { name: 'link', type: 'object', title: 'Lien', fields: [{ name: 'href', type: 'string', title: 'Adresse', validation: adresseValable }] },
-                        ],
-                    },
-                },
-            ],
+            of: TEXTE,
         },
         { name: 'titreEn', title: 'Titre en anglais', type: 'string' },
         {
@@ -45,22 +48,7 @@ export default {
             title: 'Texte en anglais',
             description: 'Version anglaise du site. Laissé vide : la traduction prévue dans le site s’affiche.',
             type: 'array',
-            of: [
-                {
-                    type: 'block',
-                    styles: [
-                        { title: 'Paragraphe', value: 'normal' },
-                        { title: 'Intertitre', value: 'h3' },
-                    ],
-                    lists: [{ title: 'Liste à puces', value: 'bullet' }],
-                    marks: {
-                        decorators: [{ title: 'Gras', value: 'strong' }],
-                        annotations: [
-                            { name: 'link', type: 'object', title: 'Lien', fields: [{ name: 'href', type: 'string', title: 'Adresse', validation: adresseValable }] },
-                        ],
-                    },
-                },
-            ],
+            of: TEXTE,
         },
     ],
     preview: {
