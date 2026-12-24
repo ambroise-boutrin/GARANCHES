@@ -12,7 +12,7 @@ export default function PanneGenerale({ error }: { error: Error }) {
     const lien = { color: "#7f1d1d", display: "inline-block", padding: "8px 0" };
     useEffect(() => { console.error(error); }, [error]);
     return (
-        <html lang={langue}>
+        <html lang={langue} style={{ background: "#fafaf9" }}>
             <body style={{ margin: 0, background: "#fafaf9", color: "#1c1917", fontFamily: "system-ui, sans-serif", fontSize: 18, lineHeight: 1.6 }}>
                 <title>{`${mots.titre} | Domaine de Garanches`}</title>
                 <main style={{ maxWidth: 520, margin: "0 auto", padding: "64px 24px" }}>
