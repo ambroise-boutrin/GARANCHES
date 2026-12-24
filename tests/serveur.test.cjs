@@ -55,3 +55,9 @@ test("contact : un lien avec un sujet arrive déjà rempli, en français et en a
         assert.equal(r.status, 404);
     }
 });
+
+test("accueil : la grande photo n'est demandée qu'une fois, en version allégée", async () => {
+    const page = await (await brut("/", { headers: { "accept-language": "fr" } })).text();
+    assert.match(page, /<video/);
+    assert.doesNotMatch(page, /<video[^>]*\sposter=/);
+});

@@ -71,7 +71,6 @@ export default function HomePageClient({ products, content }: { products: any[],
                             disableRemotePlayback
                             tabIndex={-1}
                             preload="metadata"
-                            poster={photoHaut.src}
                             aria-hidden="true"
                         >
                             {/* Sur téléphone, une version 720p plus légère ; sur ordinateur, la vidéo en 1080p. */}
