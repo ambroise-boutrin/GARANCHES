@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { stegaClean } from '@sanity/client/stega';
-import { preparerCliquable, sanityFetch, secoursSiPanne } from './fetch';
+import { pageFaiteALaVisite, preparerCliquable, sanityFetch, secoursSiPanne } from './fetch';
 import { photoSanity } from './photo';
 import { langueCourante } from '@/lib/langueServeur';
 
@@ -61,7 +61,13 @@ const contenuDansLaLangue = cache(async (langue: 'fr' | 'en'): Promise<ContenuSi
 
         return { langue, textes, photos, pages, telephones: telephones.length ? telephones : null, faq: faq.length ? faq : null };
     } catch (error) {
-        return secoursSiPanne('contenu du site', error, { ...CONTENU_VIDE, langue });
+        const secours = { ...CONTENU_VIDE, langue };
+        // Aucune version gardée sur laquelle compter : le formulaire et les menus s'affichent avec les textes du code.
+        if (await pageFaiteALaVisite()) {
+            console.error('Sanity : contenu du site indisponible', error);
+            return secours;
+        }
+        return secoursSiPanne('contenu du site', error, secours);
     }
 });
 

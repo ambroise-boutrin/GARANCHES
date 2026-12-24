@@ -31,12 +31,14 @@ function construire() {
     if (r.status !== 0) throw new Error("La construction du site a échoué.");
 }
 
-async function demarrer() {
-    sanity("ok");
-    const serveur = spawn(process.execPath, [NEXT, "start", "-p", PORT], { cwd: RACINE, env, stdio: ["ignore", "ignore", "inherit"] });
+// Sans réglage : le site de test habituel. Sinon, un second site sur un autre port, avec son propre état de Sanity.
+async function demarrer({ port = PORT, etat = ETAT, depart = "ok" } = {}) {
+    writeFileSync(etat, depart);
+    const base = `http://localhost:${port}`;
+    const serveur = spawn(process.execPath, [NEXT, "start", "-p", port], { cwd: RACINE, env: { ...env, FAUX_SANITY_ETAT: etat }, stdio: ["ignore", "ignore", "inherit"] });
     for (let i = 0; i < 60; i++) {
         if (serveur.exitCode !== null) throw new Error("Le site de test s'est arrêté au démarrage.");
-        try { if ((await fetch(`${BASE}/robots.txt`)).ok) return serveur; } catch { }
+        try { if ((await fetch(`${base}/robots.txt`)).ok) return serveur; } catch { }
         await new Promise((r) => setTimeout(r, 250));
     }
     serveur.kill();

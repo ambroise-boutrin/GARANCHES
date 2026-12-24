@@ -1,4 +1,4 @@
-import { draftMode } from 'next/headers';
+import { draftMode, headers } from 'next/headers';
 import type { QueryParams } from '@sanity/client';
 import { createDataAttribute } from '@sanity/visual-editing/create-data-attribute';
 import { client } from './client';
@@ -37,6 +37,17 @@ export async function secoursSiPanne<T>(quoi: string, erreur: unknown, secours: 
     console.error(`Sanity : ${quoi} indisponible`, erreur);
     if (process.env.NEXT_PHASE === 'phase-production-build' || (await apercu())) return secours;
     throw erreur;
+}
+
+// Page fabriquée à chaque visite, comme le formulaire déjà rempli (/contact?vin=…) ? Next n'en garde aucune version.
+// À n'appeler qu'en cas de panne : pendant la préparation d'une page gardée, la lecture des en-têtes est refusée.
+export async function pageFaiteALaVisite(): Promise<boolean> {
+    try {
+        await headers();
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 // Attribut qui rend un élément (une photo surtout) cliquable dans le mode visuel du studio.

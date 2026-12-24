@@ -2,7 +2,10 @@
 // Fichier lancé en dernier (« z- ») car il coupe Sanity pour tout le site de test.
 const { test, after } = require("node:test");
 const assert = require("node:assert/strict");
-const { BASE, sanity } = require("./outils/site.cjs");
+const { rmSync } = require("node:fs");
+const { tmpdir } = require("node:os");
+const { join } = require("node:path");
+const { BASE, RACINE, demarrer, sanity } = require("./outils/site.cjs");
 const { visiteur, fermerNavigateur } = require("./outils/navigateur.cjs");
 
 after(() => { sanity("ok"); return fermerNavigateur(); });
@@ -71,3 +74,21 @@ for (const [chemin, titre, bouton, fin] of [
         await v.fermer();
     });
 }
+
+test("panne de Sanity au démarrage, sans aucune réponse en réserve : le formulaire déjà rempli s'ouvre quand même", async () => {
+    // Réponses de Sanity gardées par la construction de test : on les retire pour ne pas dépendre d'elles.
+    rmSync(join(RACINE, ".next/cache/fetch-cache"), { recursive: true, force: true });
+    const port = String(Number(new URL(BASE).port) + 1);
+    const serveur = await demarrer({ port, etat: join(tmpdir(), `faux-sanity-${port}.txt`), depart: "panne" });
+    try {
+        for (const [chemin, vin] of [["/contact?sujet=Commande+%26+Exp%C3%A9dition&vin=Brouilly+2024", /bouteilles de Brouilly 2024/], ["/en/contact?vin=Brouilly+2024", /Brouilly 2024/]]) {
+            const r = await fetch(`http://localhost:${port}${chemin}`, { headers: { "accept-language": "fr" } });
+            const page = await r.text();
+            assert.equal(r.status, 200, chemin);
+            assert.match(page, /id="f-message"/, chemin);
+            assert.match(page, vin, chemin);
+        }
+    } finally {
+        serveur.kill();
+    }
+});
