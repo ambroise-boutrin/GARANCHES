@@ -82,6 +82,8 @@ const nextConfig = {
             {
                 protocol: 'https',
                 hostname: 'cdn.sanity.io',
+                // Seulement les photos du studio de Garanches, pas celles des autres sites qui utilisent Sanity.
+                pathname: `/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/${process.env.NEXT_PUBLIC_SANITY_DATASET}/**`,
             }
         ],
     },

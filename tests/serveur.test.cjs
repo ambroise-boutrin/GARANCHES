@@ -61,3 +61,40 @@ test("accueil : la grande photo n'est demandée qu'une fois, en version allégé
     assert.match(page, /<video/);
     assert.doesNotMatch(page, /<video[^>]*\sposter=/);
 });
+
+test("compteur d'âge : seulement depuis le site, et seulement une tranche connue", async () => {
+    const envoyer = (corps, origine) => brut("/api/tranche-age", { method: "POST", headers: { "content-type": "application/json", ...(origine && { origin: origine }) }, body: corps });
+    assert.equal((await envoyer('{"tranche":"25-34"}', BASE)).status, 204);
+    assert.equal((await envoyer('{"tranche":"1980-02-01"}', BASE)).status, 400);
+    assert.equal((await envoyer("pas du json", BASE)).status, 400);
+    assert.equal((await envoyer('{"tranche":"25-34"}', "https://example.org")).status, 403);
+    assert.equal((await envoyer('{"tranche":"25-34"}')).status, 403);
+});
+
+test("liens du studio : une adresse web passe, un lien piégé perd son lien", async () => {
+    const page = await (await brut("/carnets/carnet-de-test", { headers: { "accept-language": "fr" } })).text();
+    assert.match(page, /<a href="https:\/\/example\.org\/page">Lien https<\/a>/);
+    assert.match(page, />Lien javascript</);
+    assert.doesNotMatch(page, /href="javascript:/);
+});
+
+test("photos : le site ne redimensionne que ses photos et celles de son studio", async () => {
+    const image = (url) => brut(`/_next/image?url=${encodeURIComponent(url)}&w=640&q=75`);
+    assert.equal((await image("/images/logo-maison.png")).status, 200);
+    assert.equal((await image("https://cdn.sanity.io/images/autre123/production/a-10x10.jpg")).status, 400);
+    assert.equal((await image("https://example.org/a.jpg")).status, 400);
+    // Le studio du site est accepté : l'image de test n'existe pas, mais l'adresse n'est pas refusée.
+    assert.doesNotMatch(await (await image("https://cdn.sanity.io/images/faux1234/production/a-10x10.jpg?w=2000")).text(), /not allowed/);
+});
+
+test("protections du navigateur : présentes sur les pages, le studio et les images", async () => {
+    for (const chemin of ["/", "/en/contact", "/studio", "/images/logo-maison.png"]) {
+        const { headers } = await brut(chemin, { headers: { "accept-language": "fr" } });
+        assert.equal(headers.get("x-frame-options"), "SAMEORIGIN", chemin);
+        assert.match(headers.get("content-security-policy"), /frame-ancestors 'self'/, chemin);
+        assert.equal(headers.get("x-content-type-options"), "nosniff", chemin);
+        assert.equal(headers.get("referrer-policy"), "strict-origin-when-cross-origin", chemin);
+        assert.ok(headers.get("permissions-policy"), chemin);
+        assert.equal(headers.get("x-powered-by"), null, chemin);
+    }
+});

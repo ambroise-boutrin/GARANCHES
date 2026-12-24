@@ -10,6 +10,7 @@ import { SITE_NAME, WINERY_ID, absolu, filAriane, partage } from "@/lib/site";
 import { contenuInsecable, descriptionCarnet, insecables, numeroCarnet, surTitreCarnet, themeLabel } from "@/lib/carnets";
 import { flou } from "@/data/flous";
 import { CODE_LANGUE, alternatives, lienLangue } from "@/lib/langue";
+import { lienSur } from "@/lib/lienSur";
 import { definirLangue } from "@/lib/langueServeur";
 import { UI } from "@/i18n/ui";
 import PageCards from "@/components/editorial/PageCards";
@@ -58,6 +59,12 @@ const components: PortableTextComponents = {
                     {value.legende && <figcaption className="text-sm text-gray-700 mt-2 text-center">{value.legende}</figcaption>}
                 </figure>
             ) : null,
+    },
+    marks: {
+        link: ({ value, children }) => {
+            const href = lienSur(value?.href);
+            return href ? <a href={href}>{children}</a> : <>{children}</>;
+        },
     },
 };
 

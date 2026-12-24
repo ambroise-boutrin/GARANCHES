@@ -1,5 +1,6 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { UI } from "@/i18n/ui";
+import { lienSur } from "@/lib/lienSur";
 import { langueCourante } from "@/lib/langueServeur";
 
 // Mentions légales, CGV, confidentialité saisies dans le studio (Pages légales).
@@ -8,7 +9,10 @@ const composants: PortableTextComponents = {
         h3: ({ children }) => <h3>{children}</h3>,
     },
     marks: {
-        link: ({ value, children }) => <a href={value?.href} className="text-wine-900 underline underline-offset-2">{children}</a>,
+        link: ({ value, children }) => {
+            const href = lienSur(value?.href);
+            return href ? <a href={href} className="text-wine-900 underline underline-offset-2">{children}</a> : <>{children}</>;
+        },
     },
 };
 

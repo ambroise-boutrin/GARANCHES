@@ -1,3 +1,4 @@
+import { lienSur } from '../../lib/lienSur';
 export const PAGES_LEGALES = [
     { title: 'Mentions légales', value: 'mentions-legales' },
     { title: 'Conditions générales de vente', value: 'cgv' },
@@ -5,6 +6,10 @@ export const PAGES_LEGALES = [
 ];
 
 // Mentions légales, CGV, confidentialité : tout le texte de la page.
+// Le studio prévient si l'adresse d'un lien ne marchera pas sur le site.
+const adresseValable = (Rule: any) =>
+    Rule.custom((adresse?: string) => !adresse || Boolean(lienSur(adresse)) || 'Commencez par https://, mailto:, tel:, / ou #');
+
 export default {
     name: 'pageLegale',
     title: 'Page légale',
@@ -28,7 +33,7 @@ export default {
                     marks: {
                         decorators: [{ title: 'Gras', value: 'strong' }],
                         annotations: [
-                            { name: 'link', type: 'object', title: 'Lien', fields: [{ name: 'href', type: 'string', title: 'Adresse' }] },
+                            { name: 'link', type: 'object', title: 'Lien', fields: [{ name: 'href', type: 'string', title: 'Adresse', validation: adresseValable }] },
                         ],
                     },
                 },
@@ -51,7 +56,7 @@ export default {
                     marks: {
                         decorators: [{ title: 'Gras', value: 'strong' }],
                         annotations: [
-                            { name: 'link', type: 'object', title: 'Lien', fields: [{ name: 'href', type: 'string', title: 'Adresse' }] },
+                            { name: 'link', type: 'object', title: 'Lien', fields: [{ name: 'href', type: 'string', title: 'Adresse', validation: adresseValable }] },
                         ],
                     },
                 },
