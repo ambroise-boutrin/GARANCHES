@@ -29,6 +29,8 @@ export default function AgeGate() {
         annee: useRef<HTMLInputElement>(null),
     };
 
+    const refFenetre = useRef<HTMLDivElement>(null);
+
     useEffect(() => {
         // Âge déjà confirmé : classe posée par le script du <head>, ou (pages rendues dans le navigateur,
         // comme la page introuvable) cookie et mémoire du navigateur relus ici.
@@ -56,6 +58,15 @@ export default function AgeGate() {
             document.body.classList.remove("overflow-hidden");
             window.removeEventListener("pagehide", handlePageHide);
         };
+    }, [isVisible, pathname]);
+
+    // Tant que la fenêtre est ouverte, le clavier et les lecteurs d'écran ne vont pas dans la page cachée derrière.
+    useEffect(() => {
+        const fenetre = refFenetre.current;
+        if (!fenetre || document.documentElement.classList.contains("age-ok")) return;
+        const derriere = Array.from(fenetre.parentElement?.children ?? []).filter((e) => e !== fenetre && !e.hasAttribute("inert"));
+        derriere.forEach((e) => e.setAttribute("inert", ""));
+        return () => derriere.forEach((e) => e.removeAttribute("inert"));
     }, [isVisible, pathname]);
 
     const changer = (champ: Champ, valeur: string) => {
@@ -132,6 +143,7 @@ export default function AgeGate() {
         <>
             {isVisible && !PAGES_LIBRES.includes(pathname) && (
                 <div
+                    ref={refFenetre}
                     data-age-gate
                     className="fixed inset-0 z-[2000] flex items-center justify-center bg-[#1c1917] px-6 overflow-y-auto"
                     role="dialog"

@@ -31,7 +31,7 @@ export default function FAQ() {
                                 <button
                                     onClick={() => toggleAccordion(index)}
                                     aria-expanded={openIndex === index}
-                                    className="w-full flex items-center justify-between p-6 text-left focus:outline-none hover:bg-gray-50 transition-colors"
+                                    className="w-full flex items-center justify-between p-6 text-left focus-visible:!-outline-offset-4 hover:bg-gray-50 transition-colors"
                                 >
                                     <span className={`font-serif text-xl ${openIndex === index ? "text-wine-900" : "text-gray-800"}`}>
                                         {faq.question}

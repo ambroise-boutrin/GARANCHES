@@ -19,7 +19,8 @@ export default function ChoixLangue({ className = "", long = false }: { classNam
             href={href}
             hrefLang={autre}
             lang={autre}
-            aria-label={ui.autreLangueAria}
+            // Commence par le texte affiché (« EN »), pour la commande vocale et les lecteurs d'écran.
+            aria-label={long ? ui.autreLangueAria : `${ui.autreLangueCourt} : ${ui.autreLangueAria}`}
             title={ui.autreLangueAria}
             onClick={(e) => {
                 document.cookie = `${COOKIE_LANGUE}=${autre}; path=/; max-age=31536000; SameSite=Lax`;
