@@ -99,8 +99,8 @@ export default function AgeGate() {
 
         document.cookie = "age-confirmed=true; path=/; max-age=31536000; SameSite=Lax";
 
-
-        localStorage.setItem("age-confirmed", "true");
+        // Certains navigateurs refusent d'enregistrer (navigation privée stricte) : on laisse quand même entrer.
+        try { localStorage.setItem("age-confirmed", "true"); } catch { }
 
 
         window.dispatchEvent(new Event("age-gate-confirmed"));
