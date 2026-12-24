@@ -63,7 +63,7 @@ for (const [adresse, titre, bouton] of [["/", "Un problème est survenu", "Rées
         const v = await visiteur({ init: () => { window.scrollTo = () => { throw new Error("panne simulée"); }; } });
         await v.page.goto(adresse);
         await v.page.getByRole("heading", { name: titre }).waitFor({ timeout: 5000 });
-        await v.page.getByRole("button", { name: bouton }).waitFor();
+        await v.page.getByRole("link", { name: bouton }).waitFor();
         await v.page.locator("a[href='tel:+33661735667']").waitFor();
         assert.equal(await v.page.locator("html").getAttribute("lang"), adresse === "/en" ? "en" : "fr");
         await v.fermer();

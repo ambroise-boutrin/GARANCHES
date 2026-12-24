@@ -7,6 +7,9 @@ const { visiteur, fermerNavigateur } = require("./outils/navigateur.cjs");
 
 after(() => { sanity("ok"); return fermerNavigateur(); });
 
+// Adresses neuves à chaque lancement : le site garde ses réponses d'une fois sur l'autre.
+const jamaisVu = `jamais-vu-${Date.now()}`;
+
 const lire = async (chemin, entetes) => {
     const r = await fetch(BASE + chemin, { headers: { "accept-language": "fr", ...entetes } });
     return { statut: r.status, texte: await r.text() };
@@ -45,19 +48,26 @@ test("panne de Sanity : le formulaire de contact reste ouvert", async () => {
 
 test("panne de Sanity : un carnet jamais ouvert n'est pas déclaré introuvable à Google", async () => {
     sanity("panne");
-    assert.notEqual((await lire("/carnets/jamais-ouvert")).statut, 404);
+    assert.notEqual((await lire(`/carnets/a-${jamaisVu}`)).statut, 404);
     sanity("ok");
-    assert.equal((await lire("/carnets/jamais-ouvert-non-plus")).statut, 404);
+    assert.equal((await lire(`/carnets/b-${jamaisVu}`)).statut, 404);
 });
 
-test("panne de Sanity : « Réessayer » redemande la page, qui s'affiche une fois la panne finie", async () => {
-    const v = await visiteur();
-    sanity("panne");
-    await v.page.goto("/carnets/ouvert-pendant-la-panne");
-    await v.page.getByRole("heading", { name: "Un problème est survenu" }).waitFor();
-    sanity("ok");
-    await v.page.getByRole("button", { name: "Réessayer" }).click();
-    // Ce carnet n'existe pas : la vraie réponse du site est la page introuvable.
-    await v.page.getByRole("heading", { name: /introuvable/i }).waitFor({ timeout: 5000 });
-    await v.fermer();
-});
+// Deux pages de secours possibles : dans le site (menu gardé), ou la page fixe quand Next prépare la page pour la première fois.
+for (const [chemin, titre, bouton, fin] of [
+    [`/carnets/${jamaisVu}`, "Un problème est survenu", "Réessayer", /introuvable/i],
+    [`/en/carnets/en-${jamaisVu}`, "Something went wrong", "Try again", /not found/i],
+]) {
+    test(`panne de Sanity : page de secours, puis « ${bouton} » redemande la page (${chemin.startsWith("/en") ? "anglais" : "français"})`, async () => {
+        const v = await visiteur();
+        sanity("panne");
+        await v.page.goto(chemin);
+        await v.page.getByRole("heading", { name: titre }).waitFor({ timeout: 5000 });
+        await v.page.locator("a[href='tel:+33661735667']:visible").first().waitFor();
+        sanity("ok");
+        await v.page.getByText(bouton, { exact: true }).click();
+        // Ce carnet n'existe pas : la vraie réponse du site est la page introuvable.
+        await v.page.getByRole("heading", { name: fin }).waitFor({ timeout: 5000 });
+        await v.fermer();
+    });
+}
