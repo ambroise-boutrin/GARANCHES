@@ -1,5 +1,6 @@
 "use client";
 
+import { lireAncre } from "@/lib/ancre";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import RequestBottlesButton from "@/components/RequestBottlesButton";
@@ -54,7 +55,7 @@ export default function ChoixMillesime({
 
     useEffect(() => {
         const lire = () => {
-            const ancre = decodeURIComponent(window.location.hash.slice(1));
+            const ancre = lireAncre();
             if (millesimes.some((w) => cle(w) === ancre)) setChoisi(ancre);
         };
         lire();

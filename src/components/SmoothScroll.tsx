@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { lireAncre } from '@/lib/ancre';
 import { estNavigationDouce, finNavigationDouce } from '@/lib/navigationDouce';
 
 // Défilement natif du navigateur (plus de défilement « glissé » artificiel).
@@ -15,7 +16,7 @@ export default function SmoothScroll() {
             finNavigationDouce();
             return;
         }
-        const ancre = decodeURIComponent(window.location.hash.slice(1));
+        const ancre = lireAncre();
         const cible = ancre ? document.getElementById(ancre) : null;
         if (cible) {
             cible.scrollIntoView();
