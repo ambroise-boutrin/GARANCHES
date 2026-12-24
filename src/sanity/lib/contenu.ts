@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { stegaClean } from '@sanity/client/stega';
-import { preparerCliquable, sanityFetch } from './fetch';
+import { preparerCliquable, sanityFetch, secoursSiPanne } from './fetch';
 import { photoSanity } from './photo';
 import { langueCourante } from '@/lib/langueServeur';
 
@@ -61,8 +61,7 @@ const contenuDansLaLangue = cache(async (langue: 'fr' | 'en'): Promise<ContenuSi
 
         return { langue, textes, photos, pages, telephones: telephones.length ? telephones : null, faq: faq.length ? faq : null };
     } catch (error) {
-        console.error('Sanity: contenu du site indisponible', error);
-        return { ...CONTENU_VIDE, langue };
+        return secoursSiPanne('contenu du site', error, { ...CONTENU_VIDE, langue });
     }
 });
 
@@ -80,8 +79,7 @@ export async function getEquipe(): Promise<{ nom: string; role?: string; photo?:
             photo: prete(m.photo, 900, cliquable(doc._id, 'equipe', `membres[_key=="${m._key}"].photo`)),
         }));
     } catch (error) {
-        console.error('Sanity: équipe indisponible', error);
-        return null;
+        return secoursSiPanne('équipe', error, null);
     }
 }
 
@@ -93,7 +91,6 @@ export async function getPageLegale(page: string): Promise<{ titre: string; cont
         const doc = await sanityFetch<any>(`*[_type == "pageLegale" && page == $page][0]{ ${en ? '"titre": titreEn, "contenu": contenuEn' : 'titre, contenu'} }`, { page });
         return doc?.titre && doc?.contenu?.length ? doc : null;
     } catch (error) {
-        console.error('Sanity: page légale indisponible', error);
-        return null;
+        return secoursSiPanne('page légale', error, null);
     }
 }

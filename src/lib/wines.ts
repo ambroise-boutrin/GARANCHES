@@ -1,6 +1,7 @@
 import { wineSlug } from "@/lib/wineSlug";
 import { PRODUCTS } from "@/data/products";
 import { getWines as getSanityWines } from "@/sanity/lib/queries";
+import { secoursSiPanne } from "@/sanity/lib/fetch";
 import { langueCourante } from "@/lib/langueServeur";
 import type { Langue } from "@/lib/langue";
 import { MOTS_VINS_EN, SOUS_TITRES_EN, VINS_EN } from "@/i18n/en/divers";
@@ -50,7 +51,7 @@ export async function getWines(langue?: Langue) {
             return dansLaLangue(sanityWines.map(sansPrix), langue);
         }
     } catch (error) {
-        console.error("Sanity: vins indisponibles", error);
+        await secoursSiPanne("vins", error, null);
     }
 
     return dansLaLangue(PRODUCTS.map(sansPrix), langue);

@@ -14,7 +14,7 @@ try { require.resolve("playwright"); } catch {
     if (!process.argv.includes("--sans-build")) construire();
     const serveur = await demarrer();
     const fichiers = readdirSync(__dirname).filter((f) => f.endsWith(".test.cjs")).map((f) => join(__dirname, f));
-    const { status } = spawnSync(process.execPath, ["--test", "--test-concurrency=2", ...fichiers], { stdio: "inherit" });
+    const { status } = spawnSync(process.execPath, ["--test", "--test-concurrency=1", ...fichiers], { stdio: "inherit" });
     serveur.kill();
     process.exit(status ?? 1);
 })().catch((e) => { console.error(e.message); process.exit(1); });

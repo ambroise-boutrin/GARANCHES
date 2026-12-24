@@ -29,6 +29,16 @@ export async function sanityFetch<T = any>(query: string, params: QueryParams = 
     return client.fetch<T>(query, params, { perspective: 'published', next: { revalidate: 60 } });
 }
 
+// Sanity ne répond pas : quel contenu montrer ?
+// - Pages déjà en ligne : on laisse remonter l'erreur. Next garde alors la dernière bonne version de la page,
+//   au lieu de la remplacer par les textes de secours du code (ou par une page vide que Google retirerait).
+// - Construction du site et aperçu du studio : le contenu de secours, pour ne jamais bloquer une mise en ligne.
+export async function secoursSiPanne<T>(quoi: string, erreur: unknown, secours: T): Promise<T> {
+    console.error(`Sanity : ${quoi} indisponible`, erreur);
+    if (process.env.NEXT_PHASE === 'phase-production-build' || (await apercu())) return secours;
+    throw erreur;
+}
+
 // Attribut qui rend un élément (une photo surtout) cliquable dans le mode visuel du studio.
 // Rien hors aperçu : le site public reste inchangé.
 export async function preparerCliquable() {

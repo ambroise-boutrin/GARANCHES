@@ -1,5 +1,5 @@
 import { stegaClean } from '@sanity/client/stega';
-import { preparerCliquable, sanityFetch } from './fetch';
+import { preparerCliquable, sanityFetch, secoursSiPanne } from './fetch';
 
 // Photo Sanity : la référence, le point d'intérêt choisi dans le studio et un aperçu flou.
 const PHOTO = `{ ..., "lqip": asset->metadata.lqip }`;
@@ -50,7 +50,7 @@ export async function getPageContent(page: string) {
             { page }
         );
     } catch (error) {
-        console.error('Sanity: contenu de page indisponible', error);
+        content = await secoursSiPanne('contenu de page', error, []);
     }
 
     // Une entrée par section, pour un accès direct : content.hero, content.philosophy…
@@ -69,7 +69,6 @@ export type PhotoSanity = { asset?: { _ref: string }; hotspot?: { x: number; y: 
 export type BlocOverride = { cliquerImage?: string; titre?: string; texte?: string; image?: PhotoSanity; bouton?: string; pratique?: { label: string; value: string }[] };
 
 // Blocs de texte modifiés dans le studio, indexés par clé « chemin#bloc ».
-// En cas d'erreur Sanity, le site affiche les textes par défaut.
 // En anglais, ce sont les champs « en anglais » du studio qui remplacent les textes (la photo reste commune).
 export async function getBlocs(langue: 'fr' | 'en' = 'fr'): Promise<Record<string, BlocOverride>> {
     try {
@@ -80,8 +79,7 @@ export async function getBlocs(langue: 'fr' | 'en' = 'fr'): Promise<Record<strin
         const cliquable = await preparerCliquable();
         return Object.fromEntries(blocs.map((b) => [stegaClean(b.cle), { ...b, cliquerImage: cliquable(b._id, 'bloc', 'image') }]));
     } catch (error) {
-        console.error('Sanity: blocs indisponibles', error);
-        return {};
+        return secoursSiPanne('blocs', error, {});
     }
 }
 
@@ -100,8 +98,7 @@ export async function getCarnets(limit?: number) {
         const ranges = carnets.map((c) => (typeof c.numero === 'number' ? numerotes.shift() : c));
         return limit ? ranges.slice(0, limit) : ranges;
     } catch (error) {
-        console.error('Sanity: carnets indisponibles', error);
-        return [];
+        return secoursSiPanne('carnets', error, []);
     }
 }
 
@@ -112,7 +109,6 @@ export async function getCarnet(slug: string) {
             { slug }
         ));
     } catch (error) {
-        console.error('Sanity: carnet indisponible', error);
-        return null;
+        return secoursSiPanne('carnet', error, null);
     }
 }
