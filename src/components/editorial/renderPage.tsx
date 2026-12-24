@@ -14,7 +14,7 @@ import { langueCourante } from "@/lib/langueServeur";
 import { cuveeHref } from "@/lib/wineSlug";
 import { getBlocs } from "@/sanity/lib/queries";
 import { getContenuSite } from "@/sanity/lib/contenu";
-import { stegaClean } from "next-sanity";
+import { stegaClean } from "@sanity/client/stega";
 import { getGammes } from "@/lib/wines";
 import { SITE_NAME, absolu, filAriane, partage } from "@/lib/site";
 import { altPhoto } from "@/data/alts";

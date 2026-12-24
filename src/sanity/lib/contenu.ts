@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { stegaClean } from 'next-sanity';
+import { stegaClean } from '@sanity/client/stega';
 import { preparerCliquable, sanityFetch } from './fetch';
 import { photoSanity } from './photo';
 import { langueCourante } from '@/lib/langueServeur';

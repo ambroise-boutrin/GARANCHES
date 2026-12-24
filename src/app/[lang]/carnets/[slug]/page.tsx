@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/Lien";
 import { notFound } from "next/navigation";
-import { PortableText, type PortableTextComponents } from "next-sanity";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { getCarnet, getCarnets } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
 import { SITE_NAME, WINERY_ID, absolu, filAriane, partage } from "@/lib/site";

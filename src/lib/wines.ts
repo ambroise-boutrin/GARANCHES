@@ -4,7 +4,7 @@ import { getWines as getSanityWines } from "@/sanity/lib/queries";
 import { langueCourante } from "@/lib/langueServeur";
 import type { Langue } from "@/lib/langue";
 import { MOTS_VINS_EN, SOUS_TITRES_EN, VINS_EN } from "@/i18n/en/divers";
-import { stegaClean } from "next-sanity";
+import { stegaClean } from "@sanity/client/stega";
 
 // Catalogue : les vins du studio Sanity, sinon la liste statique (avant le premier import, ou si Sanity ne répond pas).
 // Aucun prix ne doit apparaître sur le site, même dans le code des pages : le prix, le stock et la mention

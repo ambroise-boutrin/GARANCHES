@@ -4,7 +4,7 @@ import { cadrage } from "@/data/cadrages";
 import { flou } from "@/data/flous";
 import { getEquipe } from "@/sanity/lib/contenu";
 import { TEAM, roleParDefaut } from "@/data/equipe";
-import { stegaClean } from "next-sanity";
+import { stegaClean } from "@sanity/client/stega";
 import { langueCourante } from "@/lib/langueServeur";
 
 export default async function Team() {

@@ -1,4 +1,4 @@
-import { stegaClean } from "next-sanity";
+import { stegaClean } from "@sanity/client/stega";
 import { getGammes } from "@/lib/wines";
 import { getCarnets } from "@/sanity/lib/queries";
 import { numeroCarnet } from "@/lib/carnets";

@@ -3,7 +3,7 @@ import { getGammes } from "@/lib/wines";
 import { getPageContent } from "@/sanity/lib/queries";
 import HomePageClient from "@/components/HomePageClient";
 import { getContenuSite } from "@/sanity/lib/contenu";
-import { stegaClean } from "next-sanity";
+import { stegaClean } from "@sanity/client/stega";
 import { alternatives } from "@/lib/langue";
 import { definirLangue } from "@/lib/langueServeur";
 import { SEO_AUTRES_EN } from "@/i18n/en/seo";

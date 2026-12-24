@@ -1,4 +1,4 @@
-import { stegaClean } from 'next-sanity';
+import { stegaClean } from '@sanity/client/stega';
 import { preparerCliquable, sanityFetch } from './fetch';
 
 // Photo Sanity : la référence, le point d'intérêt choisi dans le studio et un aperçu flou.

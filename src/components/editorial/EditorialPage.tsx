@@ -20,7 +20,7 @@ import { UI } from "@/i18n/ui";
 import { langueCourante } from "@/lib/langueServeur";
 import { LIEN_ITINERAIRE } from "@/lib/itineraire";
 import { typo } from "@/lib/typo";
-import { stegaClean } from "next-sanity";
+import { stegaClean } from "@sanity/client/stega";
 
 // Photo d'ouverture des pages, partagée avec les Carnets.
 export function PageHero({ image: imageCode, label, parent, photo }: { image: string; label: string; parent?: { path: string; label: string }; photo?: PhotoPrete }) {

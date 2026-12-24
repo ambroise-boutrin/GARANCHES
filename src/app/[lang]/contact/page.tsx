@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import ContactContent from "./ContactContent";
 import { FAQS } from "@/data/faq";
 import { getContenuSite } from "@/sanity/lib/contenu";
-import { stegaClean } from "next-sanity";
+import { stegaClean } from "@sanity/client/stega";
 import { WINERY_ID, filAriane, partage } from "@/lib/site";
 import { alternatives } from "@/lib/langue";
 import { definirLangue } from "@/lib/langueServeur";

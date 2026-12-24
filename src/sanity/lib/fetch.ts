@@ -1,5 +1,6 @@
 import { draftMode } from 'next/headers';
-import { createDataAttribute, type QueryParams } from 'next-sanity';
+import type { QueryParams } from '@sanity/client';
+import { createDataAttribute } from '@sanity/visual-editing/create-data-attribute';
 import { client } from './client';
 import { dataset, projectId, readToken, studioUrl } from '../env';
 
