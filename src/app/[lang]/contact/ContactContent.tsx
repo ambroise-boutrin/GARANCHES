@@ -83,9 +83,13 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
         }
         if (data.get("botcheck")) return;
         setEtat("envoi");
+        // Réseau faible : sans réponse au bout de 20 secondes, on arrête d'attendre et on le dit au visiteur.
+        const attente = new AbortController();
+        const minuterie = setTimeout(() => attente.abort(), 20000);
         try {
             const reponse = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
+                signal: attente.signal,
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify({
                     access_key: CLE_ENVOI,
@@ -106,6 +110,8 @@ export default function ContactContent({ sujet, vin }: { sujet?: string; vin?: s
             setEtat(reponse.ok && resultat.success !== false ? "envoye" : "erreur");
         } catch {
             setEtat("erreur");
+        } finally {
+            clearTimeout(minuterie);
         }
     };
 
