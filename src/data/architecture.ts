@@ -690,7 +690,7 @@ export const PAGES: Record<string, Page> = Object.fromEntries(PAGE_LIST.map((p) 
 
 // Les Carnets ont leur propre route (articles publiés dans Sanity).
 // Vidéo en fond du haut de l'accueil (fichier dans public/videos). Une vidéo envoyée dans le studio la remplace.
-export const HERO_VIDEO: string | null = "/videos/garanches-accueil.mp4";
+export const HERO_VIDEO: string | null = "/videos/garanches-accueil-legere.mp4";
 
 export const CARNETS_CARD = {
     path: "carnets",

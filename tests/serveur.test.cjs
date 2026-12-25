@@ -107,3 +107,15 @@ test("Google : titre et adresse officielle en tête de page, même sur les pages
         assert.match(tete, /<link rel="canonical"/, chemin);
     }
 });
+
+test("vidéo d'accueil : les deux versions existent et restent légères", async () => {
+    const page = await (await brut("/", { headers: { "accept-language": "fr" } })).text();
+    const videos = [...page.matchAll(/<source[^>]*src="([^"]+\.mp4)"/g)].map((m) => m[1]);
+    assert.equal(videos.length, 2);
+    for (const video of videos) {
+        const r = await brut(video, { method: "HEAD" });
+        assert.equal(r.status, 200, video);
+        const mo = Number(r.headers.get("content-length")) / 1e6;
+        assert.ok(mo <= (video.endsWith("-mobile.mp4") ? 3.5 : 7), `${video} : ${mo} Mo`);
+    }
+});
